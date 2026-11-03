@@ -1,0 +1,5 @@
+flask>=3.0
+pytest>=8.0
+cryptography>=42.0
+bandit>=1.7
+pip-audit>=2.7

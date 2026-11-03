@@ -1,0 +1,22 @@
+#Python junk (This file fulfils the planning & Requirement phase of SSDLC)
+#Python's automatically generated copies; clutter
+__pycache__/     
+*.pyc
+#The last test executed in pytest's memory
+.pytest_cache/   
+#A virtual environment with thousand packages                                                                                                                                                                                                               
+.venv/
+
+#Not to be put on GitHub: They contain real and sensitive data
+#Protect data and secrets (avoid uploading because it is a breach to UK GDPR Art. 32)
+*.db
+instance/
+.env
+*.log
+# Mac and editor files: clutter, and .vscode holds my local paths
+.DS_Store
+.vscode/
+
+
+# Screenshots of AI evidence: only for the submitted appendix 
+docs/ai-evidence/
