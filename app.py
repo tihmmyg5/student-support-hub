@@ -13,7 +13,7 @@ app = Flask(__name__, instance_relative_config=True)
 
 
 ENV = os.environ.get("STUDENTHUB_ENV", "development")
-
+# SR13/SR17: the secret key signs the session cookie, so it is never written in the code - no hard-coded secrets
 if ENV == "production":
     secret = os.environ.get("STUDENTHUB_SECRET_KEY")
     if not secret:
@@ -38,7 +38,7 @@ app.config.update(
     SESSION_COOKIE_SECURE=True,                             # cookie only travels over HTTPS
     SESSION_COOKIE_HTTPONLY=True,                           # Javascript cannot read the cookie
     SESSION_COOKIE_SAMESITE="Lax",                          # Not sent on most cross-site requests
-    PERMANENT_SESSION_LIFETIME=timedelta(minutes=20),        # idle timeout: Time it takes before session time out
+    PERMANENT_SESSION_LIFETIME=timedelta(minutes=20),       # idle timeout: Time it takes before session time out
 )
 
 
