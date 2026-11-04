@@ -1,15 +1,5 @@
-"""Automated tests. Run with: python -m pytest -v"""
-import pytest
+"""Milestone 1: the app starts safely."""
 from app import app as flask_app, DATA_DIR
-
-
-@pytest.fixture
-def client():
-    # Test mode: if something breaks, Flask shows the real error, not a polite error page
-    flask_app.config.update(TESTING=True)       
-    # builds a browser simulation to test the Flask application and takes care of cleanup automatically.
-    with flask_app.test_client() as test_client: 
-        yield test_client
 
 
 def test_home_page_loads(client):                # The simulated browser is received by a pytest test function via the `client` fixture. 
