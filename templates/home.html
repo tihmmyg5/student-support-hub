@@ -1,0 +1,59 @@
+{% extends "base.html" %}               {# Must be line 1: use base.html's frame and fill only its gaps #}
+{% block title %}Welcome{% endblock %}  {# Tab reads "Welcome · Student Support Hub" #}  
+{% block content %}                     {# Everything until endblock goes into base.html's main area; DRY(Don't Repeat Yourself) #}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Student Support Service</p>
+    {# The span lets CSS colour the second line differently #}
+    <h1>Help when you need it.<br><span>Privacy by design.</span></h1>
+    <p class="lead">Request assistance for academic, financial, wellness, disability or
+       accommodation matters. Only the people who need to see your request can see it.</p>
+    <div class="actions">
+      {# Buttons link to the register and login pages #}
+      <a class="btn big" href="/register">Request support</a>
+      <a class="btn big ghost" href="/login">I already have an account</a>
+    </div>
+  </div>
+  {# Static example card: the home page is public, so it never shows real case data #}
+  <div class="hero-card">
+    <div class="mock-head">
+      <span class="pill amber">In progress</span>
+      <span class="muted">Case #1042</span>
+    </div>
+    <h3>Extension request for COM7033</h3>
+    <p class="muted">Academic · assigned to an Academic adviser</p>
+    {# Dot classes: done = finished step, now = current step, no class = still to come #}
+    <div class="timeline">
+      <p><span class="dot done"></span>Request submitted</p>
+      <p><span class="dot done"></span>Adviser assigned</p>
+      <p><span class="dot now"></span>Adviser is reviewing</p>
+      <p><span class="dot"></span>Resolved</p>
+    </div>
+  </div>
+</section>
+{# Transparency: tells every visitor what each role can and cannot see - Privacy Assurance #}
+<section class="roles">
+  <article class="role-card">
+    <span class="icon violet">S</span>
+    <h3>Students</h3>
+    <p>Raise a request in minutes, follow its progress and message your adviser.</p>
+  </article>
+  <article class="role-card">
+    <span class="icon teal">A</span>
+    <h3>Advisers</h3>
+    <p>See only the cases in your specialism, reply, keep internal notes and close them.</p>
+  </article>
+  <article class="role-card">
+    <span class="icon coral">M</span>
+    <h3>Service manager</h3>
+    <p>Manage adviser accounts and review the tamper-evident audit log.</p>
+  </article>
+</section>
+{# Security features the app really implements; supports UK GDPR transparency #}
+<section class="trust">
+  <div><b>Passwords kept safe/b><span>never stored as plain text</span></div>
+  <div><b>Request Encrypted</b><span>unreadable even in the database</span></div>
+  <div><b>Need-to-know access</b><span>only your adviser sees your case</span></div>
+  <div><b>Every action recorded</b><span>a secure audit trail</span></div>
+</section>
+{% endblock %}

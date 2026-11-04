@@ -1,0 +1,44 @@
+{# base.html: the frame every page reuses (header, footer, fonts, stylesheet).
+   Other pages start with {% extends "base.html" %} and fill the blocks below. #}
+
+
+<!doctype html>
+<html lang="en">                 {# lang="en" tells the screen readers the page is in English (accessibility) #}
+<head>
+  <meta charset="utf-8">         {# UTF-8 so special characters and symbols (£, é, € etc.) display correctly #}
+  <meta name="viewport" content="width=device-width, initial-scale=1">  {# makes the page fit phone and tablet screens (responsive), no zoomed-out view #}
+  {# Browser tab text. Each page replaces "Home", e.g. "Welcome · Student Support Hub" #}
+  <title>{% block title %}Home{% endblock %} · Student Support Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  {# Load the font from Google Fonts; "preconnect" starts the connection early so it loads faster #}
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  {# my own stylesheet. url_for builds the correct path to static/style.css in static folder#}
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+
+{# Top bar: same on every page #}
+<header class="topbar">
+  <a class="brand" href="/">     {# logo + name link back to the home page #}
+    <span class="logo">SH</span>
+    <span class="brand-name">Student Support <b>Hub</b></span>
+  </a>
+  <nav>
+    {# Log in and Register buttons: link to the account pages handled in auth.py #}
+    <a class="btn ghost" href="/login">Log in</a>
+    <a class="btn" href="/register">Register</a>
+  </nav>
+</header>
+
+<main>
+ {# Each page's own content goes here.
+     Security: Jinja auto-escapes every {{ value }} in all templates, so text a user types
+     (e.g. <script>) shows as plain text instead of running (stops XSS).
+     Never use |safe on user input; it switches this protection off. #}
+    
+{% block content %}{% endblock %}
+</main>
+<footer>Student Support Hub · Leeds Trinity University</footer>
+</body>
+</html>
