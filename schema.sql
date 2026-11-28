@@ -9,6 +9,10 @@
 -- Defence in depth: the application validates every input first; the NOT NULL,
 -- UNIQUE and CHECK constraints below are a second barrier inside the database.
 -- All timestamps are ISO 8601 UTC text written by the server, never the user.
+--
+-- Data classification (SR24): everything about a person lives in these SQLite
+-- files. Shared, non-personal data (help resources) lives in MongoDB Atlas,
+-- handled by mongo.py; MongoDB has no schema file, so its rules are in code.
 -- =============================================================================
 
 -- @db students
