@@ -9,6 +9,9 @@ from datetime import timedelta
 
 from flask import Flask, render_template
 
+import db
+import mongo
+
 app = Flask(__name__, instance_relative_config=True)
 
 
@@ -18,6 +21,8 @@ if ENV == "production":
     secret = os.environ.get("STUDENTHUB_SECRET_KEY")
     if not secret:
         raise RuntimeError("Set STUDENTHUB_SECRET_KEY before running in production.")
+    if not os.environ.get("MONGODB_URI"):
+        raise RuntimeError("Set MONGODB_URI before running in production.")
 else:
     secret = secrets.token_hex(32)
 
@@ -35,11 +40,17 @@ app.config.update(
         "admins": os.path.join(DATA_DIR, "admins.db"),
         "casework": os.path.join(DATA_DIR, "casework.db"),
     },
+    # Shared, non-personal data in MongoDB Atlas (cloud). The URI holds a password: env only
+    MONGODB_URI=os.environ.get("MONGODB_URI"),
+    MONGODB_DB=f"supporthub_{ENV}",                         # supporthub_development / supporthub_production
     SESSION_COOKIE_SECURE=True,                             # cookie only travels over HTTPS
     SESSION_COOKIE_HTTPONLY=True,                           # Javascript cannot read the cookie
     SESSION_COOKIE_SAMESITE="Lax",                          # Not sent on most cross-site requests
     PERMANENT_SESSION_LIFETIME=timedelta(minutes=20),       # idle timeout: Time it takes before session time out
 )
+
+db.init_app(app)                       # close databases after each request, add init-db
+mongo.init_app(app)                    # MongoDB: add the seed-resources command
 
 
 @app.route("/")
