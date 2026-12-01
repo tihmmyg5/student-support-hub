@@ -8,6 +8,7 @@ import pytest
 
 import db
 from app import app as flask_app
+from extensions import limiter
 
 
 @pytest.fixture
@@ -24,6 +25,8 @@ def client(tmp_path):
     flask_app.extensions["mongo_client"] = mongomock.MongoClient()
     with flask_app.app_context():
         db.init_db()                       # build the tables in the throwaway files
+
     # builds a browser simulation to test the Flask application and takes care of cleanup automatically.
     with flask_app.test_client() as test_client:
+        test_client.environ_base["HTTP_X_FORWARDED_PROTO"] = "https"   # look like HTTPS (Talisman)
         yield test_client
