@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow dark">Service manager</p>
+  <h1>Service overview</h1>
+  <p class="muted">You see numbers and accounts, never what a student wrote.</p>
+  <div class="stats">
+    {% for row in counts %}
+      <div><b>{{ row['total'] }}</b><span>{{ row['status'] }}</span></div>
+    {% else %}
+      <div><b>0</b><span>cases so far</span></div>
+    {% endfor %}
+    <div><b>{{ archived }}</b><span>Withdrawn (archived)</span></div>
+  </div>
+</section>
+{% endblock %}
