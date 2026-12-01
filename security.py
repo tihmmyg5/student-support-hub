@@ -4,8 +4,13 @@ Third-party libraries do the heavy lifting (they are tested by thousands of proj
   Flask-Talisman -> security headers (CSP, HSTS, no framing)
   Flask-WTF      -> CSRF tokens
   Flask-Limiter  -> rate limits
-This file configures them and adds the 1 MB request limit.
+This file configures them, adds the 1 MB request limit and the role checks.
 """
+from functools import wraps
+
+from flask import abort
+from flask_login import current_user, login_required
+
 from extensions import csrf, limiter, talisman
 
 # Content Security Policy: the browser may only load code and styles from us
@@ -45,3 +50,16 @@ def init_security(app):
     csrf.init_app(app)
     limiter.init_app(app)
     app.after_request(no_store)
+
+
+def role_required(*roles):
+    """Deny by default: only the listed roles may open the page; everyone else gets 403."""
+    def decorator(view):
+        @wraps(view)
+        @login_required                     # not logged in -> login page
+        def wrapped(*args, **kwargs):
+            if current_user.role not in roles:
+                abort(403)
+            return view(*args, **kwargs)
+        return wrapped
+    return decorator
