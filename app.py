@@ -8,10 +8,14 @@ import secrets
 from datetime import timedelta
 
 from flask import Flask, render_template
+from flask_login import login_required
 
+import admin
+import auth
 import db
 import errors
 import mongo
+from extensions import login_manager
 from security import init_security
 
 app = Flask(__name__, instance_relative_config=True)
@@ -44,23 +48,35 @@ app.config.update(
     },
     # Shared, non-personal data in MongoDB Atlas (cloud). The URI holds a password: env only
     MONGODB_URI=os.environ.get("MONGODB_URI"),
+    AUDIT_KEY_FILE=os.path.join(DATA_DIR, "audit.key"),     # key for the MongoDB audit copy, gitignored
     MONGODB_DB=f"supporthub_{ENV}",                         # supporthub_development / supporthub_production
     SESSION_COOKIE_SECURE=True,                             # cookie only travels over HTTPS
     SESSION_COOKIE_HTTPONLY=True,                           # Javascript cannot read the cookie
     SESSION_COOKIE_SAMESITE="Lax",                          # Not sent on most cross-site requests
+    REMEMBER_COOKIE_SECURE=True,       # Flask-Login's optional cookie: same rules (we never set it)
+    REMEMBER_COOKIE_HTTPONLY=True,
     PERMANENT_SESSION_LIFETIME=timedelta(minutes=20),       # idle timeout: Time it takes before session time out
 )
 
 db.init_app(app)                       # close databases after each request, add init-db
 mongo.init_app(app)                    # MongoDB: add the seed-resources command
 
+login_manager.init_app(app)            # Flask-Login: loads the user on every request
 init_security(app)                     # Talisman headers, CSRF, rate limits, 1 MB limit
 app.register_blueprint(errors.bp)      # friendly error pages for the whole app
+app.register_blueprint(auth.bp)        # /register, /login, /logout, flask create-admin
+app.register_blueprint(admin.bp)       # service manager overview (more in Milestone 7)
 
 
 @app.route("/")
 def home():
     return render_template("home.html")
+
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    return render_template("dashboard.html")
 
 
 if __name__ == "__main__":

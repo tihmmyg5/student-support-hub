@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create a student account</h1>
+  <p class="muted">Advisers and the service manager get their accounts from the Student Support Service.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <span class="hint">3-20 letters, numbers or _</span>
+      <input name="username" required maxlength="20" autocomplete="username"></label>
+    <label>Full name
+      <input name="full_name" required maxlength="60" autocomplete="name"></label>
+    <label>University email
+      <input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+    <label>Password <span class="hint">12+ characters; a few unrelated words work well</span>
+      <input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+    <button type="submit">Create account</button>
+  </form>
+</section>
+{% endblock %}

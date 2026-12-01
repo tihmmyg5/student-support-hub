@@ -26,8 +26,18 @@
   </a>
   <nav>
     {# Log in and Register buttons: link to the account pages handled in auth.py #}
-    <a class="btn ghost" href="/login">Log in</a>
-    <a class="btn" href="/register">Register</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.home') }}">Overview</a>{% endif %}
+      <a href="{{ url_for('auth.change_password') }}">Password</a>
+      <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn ghost">Log out ({{ current_user.username }})</button>
+      </form>
+    {% else %}
+      <a class="btn ghost" href="{{ url_for('auth.login') }}">Log in</a>
+      <a class="btn" href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
   </nav>
 </header>
 
@@ -37,7 +47,12 @@
      (e.g. <script>) shows as plain text instead of running (stops XSS).
      Never use |safe on user input; it switches this protection off. #}
     
-{% block content %}{% endblock %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
 </main>
 <footer>Student Support Hub · Leeds Trinity University</footer>
 </body>
