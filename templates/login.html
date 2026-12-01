@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Log in</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>I am a
+      <select name="role" required>
+        {# after a failed login, the role they chose stays selected (Jinja: role is undefined on a fresh page) #}
+        <option value="student">Student</option>
+        <option value="adviser" {% if role == "adviser" %}selected{% endif %}>Adviser</option>
+        <option value="admin" {% if role == "admin" %}selected{% endif %}>Service manager</option>
+      </select></label>
+    <label>Username
+      <input name="username" value="{{ username or '' }}" required maxlength="20" autocomplete="username"></label>
+    <label>Password
+      <input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <button type="submit">Log in</button>
+  </form>
+  <p class="muted">New student? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+</section>
+{% endblock %}
