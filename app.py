@@ -10,7 +10,9 @@ from datetime import timedelta
 from flask import Flask, render_template
 
 import db
+import errors
 import mongo
+from security import init_security
 
 app = Flask(__name__, instance_relative_config=True)
 
@@ -51,6 +53,9 @@ app.config.update(
 
 db.init_app(app)                       # close databases after each request, add init-db
 mongo.init_app(app)                    # MongoDB: add the seed-resources command
+
+init_security(app)                     # Talisman headers, CSRF, rate limits, 1 MB limit
+app.register_blueprint(errors.bp)      # friendly error pages for the whole app
 
 
 @app.route("/")
