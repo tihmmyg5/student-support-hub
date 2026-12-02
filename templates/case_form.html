@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit request' if case else 'New request' }}{% endblock %}
+{% block content %}
+{# One form for Create and Update: case is None when creating #}
+<section class="card narrow">
+  <h1>{{ 'Edit your request' if case else 'Ask for support' }}</h1>
+  <p class="muted">Only you and the adviser who takes your request can read the details.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Category
+      <select name="category" required>
+        {% for category in categories %}
+          <option {% if case and case['category'] == category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select></label>
+    <label>Title <span class="hint">5-120 characters</span>
+      <input name="title" required minlength="5" maxlength="120" value="{{ case['title'] if case else '' }}"></label>
+    <label>What do you need help with? <span class="hint">20-2000 characters</span>
+      <textarea name="description" required minlength="20" maxlength="2000">{{ description }}</textarea></label>
+    <button type="submit">{{ 'Save changes' if case else 'Send request' }}</button>
+  </form>
+</section>
+{% endblock %}

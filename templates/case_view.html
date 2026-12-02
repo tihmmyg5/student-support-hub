@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Request #{{ case['id'] }}{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="row-between">
+    <p class="eyebrow dark">Request #{{ case['id'] }} · {{ case['category'] }}</p>
+    <span class="pill status-{{ case['status']|lower|replace(' ', '-') }}">{{ case['status'] }}</span>
+  </div>
+  <h1>{{ case['title'] }}</h1>
+  <p class="description">{{ description }}</p>
+  <p class="muted">Opened {{ case['created_at'][:16]|replace('T', ' ') }}</p>
+  {% if not case['archived'] %}
+  <div class="actions">
+    {% if can_edit %}<a class="btn ghost" href="{{ url_for('cases.edit', case_id=case['id']) }}">Edit request</a>{% endif %}
+    <form method="post" action="{{ url_for('cases.archive', case_id=case['id']) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn ghost">Withdraw request</button>
+    </form>
+  </div>
+  {% else %}
+  <p class="muted">You withdrew this request on {{ case['archived_at'][:10] }}.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Messages</h2>
+  {% for note in notes %}
+    <div class="note {{ note['author_role'] }}">
+      <p class="muted">{{ 'You' if note['author_role'] == 'student' else 'Your adviser' }} ·
+         {{ note['created_at'][:16]|replace('T', ' ') }}</p>
+      <p class="body">{{ note['body'] }}</p>
+    </div>
+  {% else %}
+    <p class="muted">No messages yet. An adviser will reply here.</p>
+  {% endfor %}
+  {% if case['status'] != 'Closed' %}
+  <form method="post" action="{{ url_for('cases.reply', case_id=case['id']) }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Reply to your adviser
+      <textarea name="body" required maxlength="2000"></textarea></label>
+    <button type="submit">Send message</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
