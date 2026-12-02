@@ -29,6 +29,8 @@
     {# Log in and Register buttons: link to the account pages handled in auth.py #}
     {% if current_user.is_authenticated %}
       <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      {% if current_user.role == 'student' %}<a href="{{ url_for('cases.list_cases') }}">My requests</a>
+        <a href="{{ url_for('cases.new') }}">New request</a>{% endif %}
       {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.home') }}">Overview</a>{% endif %}
       <a href="{{ url_for('auth.change_password') }}">Password</a>
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">

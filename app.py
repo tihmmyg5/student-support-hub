@@ -12,6 +12,7 @@ from flask_login import login_required
 
 import admin
 import auth
+import cases
 import db
 import errors
 import mongo
@@ -49,6 +50,7 @@ app.config.update(
     # Shared, non-personal data in MongoDB Atlas (cloud). The URI holds a password: env only
     MONGODB_URI=os.environ.get("MONGODB_URI"),
     AUDIT_KEY_FILE=os.path.join(DATA_DIR, "audit.key"),     # key for the MongoDB audit copy, gitignored
+    FERNET_KEY_FILE=os.path.join(DATA_DIR, "secret.key"),   # encryption key, gitignored
     MONGODB_DB=f"supporthub_{ENV}",                         # supporthub_development / supporthub_production
     SESSION_COOKIE_SECURE=True,                             # cookie only travels over HTTPS
     SESSION_COOKIE_HTTPONLY=True,                           # Javascript cannot read the cookie
@@ -66,6 +68,7 @@ init_security(app)                     # Talisman headers, CSRF, rate limits, 1 
 app.register_blueprint(errors.bp)      # friendly error pages for the whole app
 app.register_blueprint(auth.bp)        # /register, /login, /logout, flask create-admin
 app.register_blueprint(admin.bp)       # service manager overview (more in Milestone 7)
+app.register_blueprint(cases.bp)       # student requests: create, read, update, archive
 
 
 @app.route("/")
