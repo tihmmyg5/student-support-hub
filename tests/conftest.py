@@ -26,6 +26,7 @@ def client(tmp_path):
         DATABASES={name: str(tmp_path / f"{name}.db")
                    for name in ("students", "advisers", "admins", "casework")},
         AUDIT_KEY_FILE=str(tmp_path / "audit.key"),
+        FERNET_KEY_FILE=str(tmp_path / "secret.key"),
     )
     # A fake, in-memory MongoDB (mongomock): tests never touch Atlas or need its password
     flask_app.extensions["mongo_client"] = mongomock.MongoClient()
