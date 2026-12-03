@@ -4,7 +4,6 @@
 <section class="card">
   <p class="eyebrow dark">{{ current_user.role|capitalize }} dashboard</p>
   <h1>Hello, {{ current_user.full_name }}</h1>
-  <p class="muted">You are logged in as <b>{{ current_user.username }}</b>. Your account lives in
-     <code>{{ current_user.role }}s.db</code>, separate from the other roles.</p>
+  <p class="muted">You are logged in as <b>{{ current_user.username }}</b>.</p>
 </section>
 {% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My requests{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="row-between">
+    <h1>{{ 'Withdrawn requests' if show_archived else 'My requests' }}</h1>
+    <a class="btn" href="{{ url_for('cases.new') }}">New request</a>
+  </div>
+  {% if cases %}
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th>Title</th><th>Category</th><th>Status</th><th>Opened</th></tr>
+    {% for case in cases %}
+    <tr>
+      <td>{{ case['id'] }}</td>
+      <td><a href="{{ url_for('cases.view', case_id=case['id']) }}">{{ case['title'] }}</a></td>
+      <td>{{ case['category'] }}</td>
+      <td><span class="pill status-{{ case['status']|lower|replace(' ', '-') }}">{{ case['status'] }}</span></td>
+      <td class="muted">{{ case['created_at'][:10] }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+  <p class="muted">{{ 'Nothing withdrawn.' if show_archived else 'You have no requests yet.' }}</p>
+  {% endif %}
+  <p><a href="{{ url_for('cases.list_cases', archived=0 if show_archived else 1) }}">
+     {{ 'Back to my requests' if show_archived else 'Show withdrawn requests' }}</a></p>
+</section>
+{% endblock %}
