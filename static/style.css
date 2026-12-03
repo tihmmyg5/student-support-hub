@@ -146,3 +146,7 @@ label.check input { width:auto; }
 /* 2-step login: the setup key */
 .secret { font-family:ui-monospace, Menlo, monospace; font-size:1.1rem; letter-spacing:.08em;
           background:var(--bg); padding:10px 14px; border-radius:10px; overflow-wrap:anywhere; }
+
+/* Show/Hide password button (static/show-password.js) */
+.password-wrap { display:flex; gap:8px; align-items:center; }
+.password-wrap input { flex:1; min-width:0; }
