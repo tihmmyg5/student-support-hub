@@ -15,6 +15,7 @@
   {# my own stylesheet. url_for builds the correct path to static/style.css in static folder#}
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='show-password.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='confirm.js') }}" defer></script>
 </head>
 <body>
 
@@ -31,6 +32,7 @@
       <a href="{{ url_for('dashboard') }}">Dashboard</a>
       {% if current_user.role == 'student' %}<a href="{{ url_for('cases.list_cases') }}">My requests</a>
         <a href="{{ url_for('cases.new') }}">New request</a>{% endif %}
+      {% if current_user.role == 'adviser' %}<a href="{{ url_for('adviser.queue') }}">Case queue</a>{% endif %}
       {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.home') }}">Overview</a>{% endif %}
       <a href="{{ url_for('auth.change_password') }}">Password</a>
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">

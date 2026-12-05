@@ -12,7 +12,8 @@
   {% if not case['archived'] %}
   <div class="actions">
     {% if can_edit %}<a class="btn ghost" href="{{ url_for('cases.edit', case_id=case['id']) }}">Edit request</a>{% endif %}
-    <form method="post" action="{{ url_for('cases.archive', case_id=case['id']) }}" class="inline">
+    <form method="post" action="{{ url_for('cases.archive', case_id=case['id']) }}" class="inline"
+          data-confirm="Withdraw this request? You will not be able to edit it or send messages afterwards.">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="submit" class="btn ghost">Withdraw request</button>
     </form>

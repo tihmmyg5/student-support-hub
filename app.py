@@ -11,6 +11,7 @@ from flask import Flask, render_template
 from flask_login import login_required
 
 import admin
+import adviser
 import auth
 import cases
 import db
@@ -69,6 +70,7 @@ app.register_blueprint(errors.bp)      # friendly error pages for the whole app
 app.register_blueprint(auth.bp)        # /register, /login, /logout, flask create-admin
 app.register_blueprint(admin.bp)       # service manager overview (more in Milestone 7)
 app.register_blueprint(cases.bp)       # student requests: create, read, update, archive
+app.register_blueprint(adviser.bp)     # adviser queue and casework
 
 
 @app.route("/")
