@@ -77,3 +77,18 @@ def test_archive_is_a_soft_delete(client):
     with flask_app.app_context():
         case = db.query("casework", "SELECT archived, status FROM cases WHERE id = ?", (case_id,), one=True)
     assert case["archived"] == 1 and case["status"] == "Closed"
+
+
+def test_withdraw_asks_for_confirmation_without_weakening_the_csp(client):
+    """Usability: withdrawing a request cannot be undone by the student, so the button asks
+    "Are you sure?" first. The question comes from a CSP-allowed file, never inline script,
+    and the server still enforces ownership whatever the browser does."""
+    make_account("student", "amara")
+    login(client, "student", "amara")
+    case_id = submit_case(client)
+    page = client.get(f"/cases/{case_id}").get_data(as_text=True)
+    assert 'data-confirm="Withdraw this request?' in page
+    assert '<script src="/static/confirm.js" defer></script>' in page
+    script = client.get("/static/confirm.js")
+    assert script.status_code == 200 and "window.confirm" in script.get_data(as_text=True)
+    assert "unsafe-inline" not in client.get("/").headers["Content-Security-Policy"]
