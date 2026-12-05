@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Audit log</h1>
+  {% if chain_ok %}
+    <div class="flash success">Hash chain verified: no row has been changed or removed.</div>
+  {% else %}
+    <div class="flash error">Tampering detected at row {{ bad_row }}. Rows from here on cannot be trusted.</div>
+  {% endif %}
+  {% if offsite == "match" %}
+    <div class="flash success">Off-site copy in MongoDB matches every row.</div>
+  {% elif offsite == "mismatch" %}
+    <div class="flash error">Off-site copy in MongoDB disagrees from row {{ offsite_row }}: the log was rebuilt or rows were removed.</div>
+  {% else %}
+    <div class="flash error">MongoDB is unreachable, so the off-site check was skipped.</div>
+  {% endif %}
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th>Time (UTC)</th><th>Who</th><th>Action</th><th>Target</th><th>Hash</th></tr>
+    {% for event in events %}
+    <tr><td>{{ event['id'] }}</td><td class="muted">{{ event['timestamp'][:19]|replace('T', ' ') }}</td>
+        <td>{{ event['actor_role'] or '-' }}{{ ':' ~ event['actor_id'] if event['actor_id'] }}</td>
+        <td>{{ event['action'] }}</td><td>{{ event['target'] }}</td>
+        <td class="mono">{{ event['hash'][:12] }}…</td></tr>
+    {% endfor %}
+  </table></div>
+</section>
+{% endblock %}

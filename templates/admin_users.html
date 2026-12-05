@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Advisers <span class="muted small">advisers.db</span></h1>
+  <div class="table-wrap"><table>
+    <tr><th>Username</th><th>Name</th><th>Specialism</th><th>Status</th><th></th></tr>
+    {% for adviser in advisers %}
+    <tr>
+      <td>{{ adviser['username'] }}</td><td>{{ adviser['full_name'] }}</td><td>{{ adviser['specialism'] }}</td>
+      <td>{{ 'Active' if adviser['active'] else 'Deactivated' }}</td>
+      <td><a class="btn ghost small" href="{{ url_for('admin.edit_adviser', adviser_id=adviser['id']) }}">Edit</a>
+          <form method="post" action="{{ url_for('admin.toggle_adviser', adviser_id=adviser['id']) }}" class="inline"
+                {% if adviser['active'] %}data-confirm="Deactivate this adviser? They will be logged out and unable to sign in."{% endif %}>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn ghost small">{{ 'Deactivate' if adviser['active'] else 'Reactivate' }}</button>
+          </form></td>
+    </tr>
+    {% else %}<tr><td colspan="5" class="muted">No advisers yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+
+<section class="card narrow">
+  <h2>Add an adviser</h2>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" required maxlength="20"></label>
+    <label>Full name <input name="full_name" required maxlength="60"></label>
+    <label>Email <input name="email" type="email" required maxlength="254"></label>
+    <label>Specialism <select name="specialism">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <p class="hint">A random temporary password is generated and shown once. It expires in 24 hours
+       and must be replaced at first login.</p>
+    <button type="submit">Create adviser</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Students <span class="muted small">students.db</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Username</th><th>Name</th><th>Email</th><th>Registered</th><th>Locked?</th></tr>
+    {% for student in students %}
+    <tr><td>{{ student['username'] }}</td><td>{{ student['full_name'] }}</td><td>{{ student['email'] }}</td>
+        <td class="muted">{{ student['created_at'][:10] }}</td><td>{{ 'Yes' if student['locked_until'] else 'No' }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">No students yet.</td></tr>{% endfor %}
+  </table></div>
+</section>
+{% endblock %}
