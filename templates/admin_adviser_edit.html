@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Edit adviser{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Edit {{ adviser['username'] }}</h1>
+  <p class="muted">Username and email stay fixed; they identify the account in the audit log.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name <input name="full_name" required maxlength="60" value="{{ adviser['full_name'] }}"></label>
+    <label>Specialism <select name="specialism">
+      {% for c in categories %}<option {% if c == adviser['specialism'] %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select></label>
+    <button type="submit">Save changes</button>
+    <a class="btn ghost" href="{{ url_for('admin.users') }}">Cancel</a>
+  </form>
+</section>
+
+{# Separate form: a new random temporary password (e.g. the first one expired unused) #}
+<section class="card narrow">
+  <h2>Issue a new temporary password</h2>
+  <p class="muted">A random password is generated and shown once. The adviser must replace it at their
+     next login, and it expires after 24 hours if unused.</p>
+  <form method="post" action="{{ url_for('admin.reset_adviser_password', adviser_id=adviser['id']) }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn ghost">Generate temporary password</button>
+  </form>
+</section>
+{% endblock %}

@@ -71,6 +71,7 @@ EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9.\-]{1,180}\.[A-Za-z]
 
 MAX_FAILED_LOGINS = 5
 LOCK_MINUTES = 15
+TEMP_PASSWORD_HOURS = 24          # an unused temporary password stops working after this (SR23)
 
 # Argon2id: the password-hashing algorithm OWASP recommends first. It is slow and
 # memory-hard on purpose, so guessing millions of passwords with a GPU is expensive.
@@ -200,6 +201,14 @@ def load_user(user_id):
     return user if user.is_active else None
 
 
+def temporary_password_expired(row):
+    """True if an adviser is still on the manager's temporary password and it is over 24 hours old."""
+    set_at = row["temp_password_set_at"]
+    if not row["must_change_password"] or not set_at:
+        return False
+    return datetime.now(timezone.utc) - datetime.fromisoformat(set_at) > timedelta(hours=TEMP_PASSWORD_HOURS)
+
+
 # ---- Account lockout (5 wrong passwords = locked for 15 minutes) -----------------------
 def is_locked(row):
     until = row["locked_until"]
@@ -281,6 +290,10 @@ def login():
             # password and an unknown user, so it reveals nothing new
             return render_template("login.html", role=role, username=username), 401
         db.execute(table, RESET_FAILURES[table], (row["id"],))
+        if role == "adviser" and temporary_password_expired(row):      # checked only after the right
+            audit.log_event("temp_password_expired", f"adviser:{row['id']}")   # password: no enumeration
+            flash("Your temporary password has expired. Ask the service manager for a new one.", "error")
+            return render_template("login.html", role=role, username=username), 401
         if hasher.check_needs_rehash(row["password_hash"]):          # stronger settings later: upgrade
             db.execute(table, SET_PASSWORD[table], (hash_password(password), row["id"]))
         return start_session(role, row)
@@ -309,6 +322,21 @@ def change_password():
             for error in errors:
                 flash(error, "error")
     return render_template("change_password.html")
+
+
+# Pages an adviser may still open while on a temporary password
+ALLOWED_WITH_TEMPORARY_PASSWORD = {"auth.change_password", "auth.logout", "auth.login", "static"}
+
+
+@bp.before_app_request
+def require_own_password():
+    """An adviser still using the manager's temporary password can only change it or log out (SR23)."""
+    if (current_user.is_authenticated and current_user.role == "adviser"
+            and current_user.must_change_password
+            and request.endpoint not in ALLOWED_WITH_TEMPORARY_PASSWORD):
+        flash("Please replace your temporary password before you continue.", "error")
+        return redirect(url_for("auth.change_password"))
+    return None
 
 
 @bp.route("/logout", methods=["POST"])

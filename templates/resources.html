@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Help and resources{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow dark">Open to everyone</p>
+  <h1>Help and resources</h1>
+  <p class="muted">Trusted links you can use any time. Nothing here is about you: personal requests
+     stay private in your own account.</p>
+  <form method="get" class="inline">
+    <label>Category
+      <select name="category">
+        <option value="">All</option>
+        {% for c in categories %}<option {% if c == chosen %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select></label>
+    <button type="submit" class="btn ghost small">Show</button>
+  </form>
+  {% if not available %}
+    <p class="muted">Resources are unavailable right now. Please try again later.</p>
+  {% else %}
+  <div class="table-wrap"><table>
+    <tr><th>Resource</th><th>Category</th><th>What it covers</th></tr>
+    {% for item in resources %}
+    <tr><td><a href="{{ item['url'] }}" rel="noopener noreferrer" target="_blank">{{ item['title'] }}</a></td>
+        <td>{{ item['category'] }}</td><td class="muted">{{ item['summary'] }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">No resources in this category yet.</td></tr>{% endfor %}
+  </table></div>
+  {% endif %}
+</section>
+{% endblock %}

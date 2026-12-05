@@ -13,5 +13,11 @@
     {% endfor %}
     <div><b>{{ archived }}</b><span>Withdrawn (archived)</span></div>
   </div>
+  <p class="actions">
+    <a class="btn" href="{{ url_for('admin.users') }}">Manage accounts</a>
+    <a class="btn ghost" href="{{ url_for('admin.audit_log') }}">Audit log</a>
+    <a class="btn ghost" href="{{ url_for('admin.statistics') }}">Statistics</a>
+    <a class="btn ghost" href="{{ url_for('resources.manage') }}">Help resources</a>
+  </p>
 </section>
 {% endblock %}

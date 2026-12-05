@@ -5,18 +5,21 @@ Students submit support requests; advisers handle them; a service manager overse
 
 import os
 import secrets
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
+import click
 from flask import Flask, render_template
 from flask_login import login_required
 
 import admin
 import adviser
+import audit
 import auth
 import cases
 import db
 import errors
 import mongo
+import resources
 from extensions import login_manager
 from security import init_security
 
@@ -68,9 +71,10 @@ login_manager.init_app(app)            # Flask-Login: loads the user on every re
 init_security(app)                     # Talisman headers, CSRF, rate limits, 1 MB limit
 app.register_blueprint(errors.bp)      # friendly error pages for the whole app
 app.register_blueprint(auth.bp)        # /register, /login, /logout, flask create-admin
-app.register_blueprint(admin.bp)       # service manager overview (more in Milestone 7)
+app.register_blueprint(admin.bp)       # service manager: accounts, statistics, audit log
 app.register_blueprint(cases.bp)       # student requests: create, read, update, archive
 app.register_blueprint(adviser.bp)     # adviser queue and casework
+app.register_blueprint(resources.bp)   # public help resources (MongoDB); the manager edits them
 
 
 @app.route("/")
@@ -82,6 +86,19 @@ def home():
 @login_required
 def dashboard():
     return render_template("dashboard.html")
+
+
+@app.cli.command("purge-closed")
+@click.option("--days", default=365, show_default=True, help="Delete cases closed more than this many days ago.")
+def purge_closed_command(days):
+    """UK GDPR storage limitation: closed and archived cases are not kept for ever."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
+    old = db.query("casework", "SELECT id FROM cases WHERE status = 'Closed' AND closed_at < ?", (cutoff,))
+    for row in old:
+        db.execute("casework", "DELETE FROM case_notes WHERE case_id = ?", (row["id"],))
+        db.execute("casework", "DELETE FROM cases WHERE id = ?", (row["id"],))
+    audit.log_event("purge_closed", f"{len(old)} cases older than {days} days", "system", None)
+    click.echo(f"Deleted {len(old)} closed case(s).")
 
 
 if __name__ == "__main__":

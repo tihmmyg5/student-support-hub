@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Cases by category and status</h1>
+  <p class="muted">Counts under 3 show as "&lt;3", so no single student can be picked out.</p>
+  {% if table is none %}
+    <p class="muted">No cases yet.</p>
+  {% else %}
+  <div class="table-wrap"><table>
+    <tr><th>Category</th>{% for status in table.columns %}<th>{{ status }}</th>{% endfor %}</tr>
+    {% for category, row in table.iterrows() %}
+    <tr><td>{{ category }}</td>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table></div>
+  {% endif %}
+</section>
+{% endblock %}
