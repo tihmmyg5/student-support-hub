@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Case #{{ case['id'] }}{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="row-between">
+    <p class="eyebrow dark">Case #{{ case['id'] }} · {{ case['category'] }} · {{ case['priority'] }} priority</p>
+    <span class="pill status-{{ case['status']|lower|replace(' ', '-') }}">{{ case['status'] }}</span>
+  </div>
+  <h1>{{ case['title'] }}</h1>
+  <p class="muted">From {{ student['full_name'] if student else 'a removed account' }}</p>
+  <p class="description">{{ description }}</p>
+  {% if case['adviser_id'] is none %}
+  <form method="post" action="{{ url_for('adviser.assign', case_id=case['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Take this case</button>
+  </form>
+  {% endif %}
+</section>
+
+{% if case['adviser_id'] == current_user.id %}
+<section class="card">
+  <h2>Notes and replies</h2>
+  {% for note in notes %}
+    <div class="note {{ 'internal' if note['is_internal'] else note['author_role'] }}">
+      <p class="muted">{{ 'Internal note' if note['is_internal'] else ('Student' if note['author_role'] == 'student' else 'Reply to student') }}
+         · {{ note['created_at'][:16]|replace('T', ' ') }}</p>
+      <p class="body">{{ note['body'] }}</p>
+    </div>
+  {% else %}<p class="muted">Nothing yet.</p>{% endfor %}
+  <form method="post" action="{{ url_for('adviser.note', case_id=case['id']) }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Write a note or reply
+      <textarea name="body" required maxlength="2000"></textarea></label>
+    <label class="check"><input type="checkbox" name="internal" value="yes" checked>
+      Internal note (staff only, the student never sees it)</label>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Status</h2>
+  <form method="post" action="{{ url_for('adviser.status', case_id=case['id']) }}" class="stack row-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Status <select name="status">{% for s in statuses %}<option {{ 'selected' if s == case['status'] }}>{{ s }}</option>{% endfor %}</select></label>
+    <label>Priority <select name="priority">{% for p in priorities %}<option {{ 'selected' if p == case['priority'] }}>{{ p }}</option>{% endfor %}</select></label>
+    <button type="submit">Update case</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}
