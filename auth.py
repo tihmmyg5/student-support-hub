@@ -306,7 +306,7 @@ def login():
         if hasher.check_needs_rehash(row["password_hash"]):           # stronger settings later: upgrade
             db.execute(table, SET_PASSWORD[table], (hash_password(password), row["id"]))
         if role in ("adviser", "admin") and row ["totp_enabled"]:     # 2-step login is on (SR20)
-            session.clear()
+            end_current_session()
             session["mfa_pending"] = {"role":role, "id": row["id"]}
             return redirect(url_for("mfa.verify"))
 

@@ -127,4 +127,10 @@ def test_after_logout_protected_pages_send_you_to_login(client):
     login(client, "adviser", "maria")                           # logs in as someone else without logging out
     assert audit_actions()[-2:] == ["logout", "login"]          # the student's session ended and was recorded
     assert client.get(f"/cases/{case_id}").status_code == 403   # nothing of the student's session is left
+    make_account("admin", "grace")
+    login(client, "admin", "grace")                             # first login: sets up 2-step login
+    post(client, "/logout")
+    login(client, "student", "amara")
+    login(client, "admin", "grace")                             # password, then the 6-digit code
+    assert audit_actions()[-2:] == ["logout", "login"]          # same on the 2-step path
 
