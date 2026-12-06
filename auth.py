@@ -249,9 +249,17 @@ def register():
     return render_template("register.html")
 
 
-def start_session(role, row):
-    """Password checked: start a fresh session."""
+def end_current_session():
+    """Logging in while already logged in ends the old session first, recorded like a logout (SR10)."""
+    if current_user.is_authenticated:
+        audit.log_event("logout")
+    logout_user()
     session.clear()                              # new session: stops session fixation
+
+
+def start_session(role, row):
+    """Password (and, if switched on, the MFA code) checked: start a fresh session."""
+    end_current_session()                              # new session: stops session fixation
     user = ROLE_CLASSES[role](row)
     login_user(user)                             # remember=False: no long-lived cookie
     session.permanent = True                     # expires after 20 minutes without a click
@@ -277,7 +285,8 @@ def login():
             audit.log_event("login_blocked_locked", f"{role}:{row['id']}")
             flash("Too many failed attempts. Try again in 15 minutes.", "error")
             return render_template("login.html", role=role, username=username), 429
-        elif role == "adviser" and not row["active"]:
+        elif role in ("student" , "adviser") and not row["active"]:
+            password_matches(DUMMY_HASH, password)               # deactivated: same time, same message
             row = None
         elif not password_matches(row["password_hash"], password):
             if record_failed_login(table, row):
@@ -294,8 +303,13 @@ def login():
             audit.log_event("temp_password_expired", f"adviser:{row['id']}")   # password: no enumeration
             flash("Your temporary password has expired. Ask the service manager for a new one.", "error")
             return render_template("login.html", role=role, username=username), 401
-        if hasher.check_needs_rehash(row["password_hash"]):          # stronger settings later: upgrade
+        if hasher.check_needs_rehash(row["password_hash"]):           # stronger settings later: upgrade
             db.execute(table, SET_PASSWORD[table], (hash_password(password), row["id"]))
+        if role in ("adviser", "admin") and row ["totp_enabled"]:     # 2-step login is on (SR20)
+            end_current_session()
+            session["mfa_pending"] = {"role":role, "id": row["id"]}
+            return redirect(url_for("mfa.verify"))
+
         return start_session(role, row)
     return render_template("login.html")
 

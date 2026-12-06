@@ -37,6 +37,14 @@ class Account(UserMixin):
 
 class Student(Account):
     role, table = "student", "students"
+    def __init__(self, row):
+        super().__init__(row)
+        self.active = bool(row["active"])
+
+    @property
+    def is_active(self):
+        """A student deactivated by the service manager cannot log in, and an open session ends."""
+        return self.active
 
     def can_view_case(self, case):
         return case["student_id"] == self.id          # own cases only

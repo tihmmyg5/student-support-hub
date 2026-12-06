@@ -6,6 +6,7 @@ Run all tests with:  python -m pytest -v
 import re
 
 import mongomock
+import pyotp
 import pytest
 
 import auth
@@ -59,7 +60,25 @@ def post(client, url, **data):
 
 
 def login(client, role, username, password=STRONG):
-    return post(client, "/login", role=role, username=username, password=password)
+    response = post(client, "/login", role=role, username=username, password=password)
+    if role == "admin" and response.status_code == 302:
+        complete_manager_mfa(client, username, response)
+    return response
+
+
+MFA_SECRETS = {}   # admin username -> authenticator secret, so later logins can type the code
+
+
+def complete_manager_mfa(client, username, response):
+    """The service manager must use 2-step login (SR20): set it up at the first login,
+    then type the 6-digit code at every later login, as the real manager would."""
+    if response.headers["Location"].endswith("/login/mfa"):
+        post(client, "/login/mfa", code=pyotp.TOTP(MFA_SECRETS[username]).now())
+        return
+    client.get("/account/mfa")
+    with client.session_transaction() as test_session:
+        MFA_SECRETS[username] = test_session["mfa_new_secret"]
+    post(client, "/account/mfa", code=pyotp.TOTP(MFA_SECRETS[username]).now())
 
 
 def submit_case(client, title="Extension for COM7033", category="Academic",

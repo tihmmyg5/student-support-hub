@@ -76,14 +76,24 @@ def init_db():
     """Create the tables in all four files (safe to run again)."""
     for name, sql in read_schema().items():
         get_db(name).executescript(sql)
+    upgrade_existing_tables()
 
 
 @click.command("init-db")
 @with_appcontext
 def init_db_command():
     init_db()
-    click.echo("Created students.db, advisers.db, admins.db and casework.db.")
+    click.echo("Created students.db, advisers.db, admins.db and casework.db.")  
 
+
+def upgrade_existing_tables():
+    """Older databases were made before students had an 'active' column. CREATE TABLE IF NOT EXISTS
+    does not change an existing table, so add the column once; every existing student stays active."""
+    conn = get_db("students")
+    columns = [row["name"] for row in conn.execute("PRAGMA table_info(students)")]
+    if "active" not in columns:
+        conn.execute("ALTER TABLE students ADD COLUMN active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1))")
+        conn.commit()
 
 
 def init_app(app):

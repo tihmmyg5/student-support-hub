@@ -34,11 +34,11 @@
         <a href="{{ url_for('cases.new') }}">New request</a>
         <a href="{{ url_for('resources.public_list') }}">Help</a>{% endif %}
       {% if current_user.role == 'adviser' %}<a href="{{ url_for('adviser.queue') }}">Case queue</a>{% endif %}
-      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.home') }}">Overview</a>
-        <a href="{{ url_for('admin.users') }}">Accounts</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.users') }}">Accounts</a>
         <a href="{{ url_for('admin.audit_log') }}">Audit log</a>
         <a href="{{ url_for('resources.manage') }}">Resources</a>{% endif %}
       <a href="{{ url_for('auth.change_password') }}">Password</a>
+      {% if current_user.role in ('adviser', 'admin') and not current_user.totp_enabled %}<a href="{{ url_for('mfa.setup') }}">Turn on 2-step</a>{% endif %}
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="btn ghost">Log out ({{ current_user.username }})</button>

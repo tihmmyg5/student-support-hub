@@ -3,6 +3,8 @@ admin.py - the service manager: adviser accounts (CRUD), statistics and the audi
 Separation of duties: the admin manages ACCOUNTS and sees COUNTS, but never reads the text
 of a case and never sees a password hash.
 """
+from datetime import datetime, timedelta, timezone
+
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 
 import audit
@@ -27,13 +29,34 @@ def get_adviser(adviser_id):
 @bp.route("")
 @role_required("admin")
 def home():
-    """Metadata only: counts, never the text of a case."""
+    """The manager's single pane of glass. Metadata only: counts, account states and audit
+    events, never the text of a case or a password hash."""
     counts = db.query("casework", "SELECT status, COUNT(*) AS total FROM cases WHERE archived = 0 "
                       "GROUP BY status")
     archived = db.query("casework", "SELECT COUNT(*) AS total FROM cases WHERE archived = 1", one=True)
-    return render_template("admin_home.html", counts=counts, archived=archived["total"])
+    waiting = db.query("casework", "SELECT COUNT(*) AS total FROM cases WHERE adviser_id IS NULL "
+                       "AND status != 'Closed' AND archived = 0", one=True)
+    people = {
+        "students": db.query("students", "SELECT COUNT(*) AS total FROM students WHERE active = 1", one=True)["total"],
+        "students_off": db.query("students", "SELECT COUNT(*) AS total FROM students WHERE active = 0",
+                                 one=True)["total"],
+        "advisers": db.query("advisers", "SELECT COUNT(*) AS total FROM advisers WHERE active = 1", one=True)["total"],
+        "advisers_off": db.query("advisers", "SELECT COUNT(*) AS total FROM advisers WHERE active = 0",
+                                 one=True)["total"],
+        "first_login": db.query("advisers", "SELECT COUNT(*) AS total FROM advisers WHERE active = 1 "
+                                "AND must_change_password = 1", one=True)["total"],
+    }
+    since = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat(timespec="seconds")
+    failed = db.query("casework", "SELECT COUNT(*) AS total FROM audit_log WHERE action = 'login_failed' "
+                      "AND timestamp >= ?", (since,), one=True)["total"]
+    chain_ok, bad_row = audit.verify_chain()
+    offsite, offsite_row = audit.verify_offsite()
+    return render_template("admin_home.html", counts=counts, archived=archived["total"],
+                           waiting=waiting["total"], people=people, failed=failed,
+                           chain_ok=chain_ok, bad_row=bad_row, offsite=offsite,
+                           events=audit.recent_events(8), table=stats.case_counts())
 
-
+    
 # ---- Create + Read ------------------------------------------------------------------
 @bp.route("/users", methods=["GET", "POST"])
 @role_required("admin")
@@ -57,7 +80,7 @@ def users():
                 errors.append(str(error))
         for error in errors:
             flash(error, "error")
-    students = db.query("students", "SELECT id, username, full_name, email, locked_until, created_at "
+    students = db.query("students", "SELECT id, username, full_name, email, locked_until, active, created_at "
                         "FROM students ORDER BY id")
     advisers = db.query("advisers", "SELECT id, username, full_name, email, specialism, active, created_at "
                         "FROM advisers ORDER BY id")
@@ -119,6 +142,20 @@ def toggle_adviser(adviser_id):
     db.execute("advisers", "UPDATE advisers SET active = ? WHERE id = ?", (new_state, adviser_id))
     audit.log_event("adviser_activated" if new_state else "adviser_deactivated", f"adviser:{adviser_id}")
     flash("Adviser account updated.", "success")
+    return redirect(url_for("admin.users"))
+
+@bp.route("/students/<int:student_id>/toggle", methods=["POST"])
+@role_required("admin")
+def toggle_student(student_id):
+    """Deactivate instead of delete, as for advisers: their requests and the audit log still make
+    sense. A deactivated student cannot log in and is logged out on their next click."""
+    student = db.query("students", "SELECT id, active FROM students  WHERE id = ?", (student_id,), one=True)
+    if student is None:
+        abort(404)
+    new_state = 0 if student["active"] else 1
+    db.execute("students", "UPDATE students SET active = ? WHERE id = ?", (new_state, student_id))
+    audit.log_event("student_activated" if new_state else "student_deactivated", f"student:{student_id}")
+    flash("Student account updated", "success")
     return redirect(url_for("admin.users"))
 
 
