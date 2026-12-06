@@ -7,6 +7,7 @@ After the right password, they must also type the 6-digit code from an authentic
 import re
 
 import pyotp
+import segno
 from flask import Blueprint, abort, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user
 
@@ -82,4 +83,6 @@ def setup():
         session["mfa_new_secret"] = pyotp.random_base32()
     secret = session["mfa_new_secret"]
     uri = pyotp.TOTP(secret).provisioning_uri(name=current_user.username, issuer_name="Student Support Hub")
-    return render_template("mfa_setup.html", secret=secret, uri=uri)
+    # QR code made on the server as an inline image (no external QR service sees the secret; CSP allows data: images)
+    qr = segno.make(uri, error="m").svg_data_uri(scale=5)
+    return render_template("mfa_setup.html", secret=secret, qr=qr)

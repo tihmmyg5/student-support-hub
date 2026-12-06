@@ -5,7 +5,9 @@
   <h1>Turn on two-step login</h1>
   {% if current_user.role == "admin" %}<p class="muted">Required for the service manager: this account can change every adviser account.</p>{% endif %}
   <p>In your authenticator app (Microsoft Authenticator, Google Authenticator), choose
-     <b>Enter a setup key</b> and type this key:</p>
+     <b>Scan a QR code</b> and point your phone at this code:</p>
+  <p class="qr"><img src="{{ qr }}" alt="QR code to add Student Support Hub to your authenticator app" width="220" height="220"></p>
+  <p class="muted">Can't scan it? Choose <b>Enter a setup key</b> and type this key instead:</p>
   <p class="secret">{{ secret }}</p>
   <details><summary class="muted">Setup link for apps that accept one</summary><p class="secret small">{{ uri }}</p></details>
   <form method="post" class="stack">

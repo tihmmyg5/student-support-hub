@@ -1,5 +1,5 @@
 /*
-copy.js - a "Copy" button for text that is shown only once (the adviser's temporary password).
+copy.js - a "Copy" button for text that is shown only once (the adviser's temporary password, the 2-step setup key).
 Separate file, never inline JavaScript, so the Content Security Policy still blocks injected scripts.
 The text is copied straight from the page; it is never sent anywhere or stored by the app.
 */

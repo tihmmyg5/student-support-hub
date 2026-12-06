@@ -156,3 +156,5 @@ label.check input { width:auto; }
 
 /* Help page: space between the Category box and the Show button */
 .filter button { margin-top:12px; }
+/* 2-step login: the QR code on the setup page */
+.qr img { display:block; background:#fff; padding:8px; border-radius:10px; }
