@@ -3,7 +3,7 @@ import pyotp
 
 import db
 from app import app as flask_app
-from conftest import STRONG, create_adviser_by_admin, login, make_account, post, submit_case
+from conftest import STRONG, audit_actions, create_adviser_by_admin, login, make_account, post, submit_case
 
 
 def test_adviser_with_mfa_needs_a_code(client):
@@ -113,7 +113,8 @@ def test_every_form_field_has_a_label():
 
 def test_after_logout_protected_pages_send_you_to_login(client):
     """System test (session security): logout clears the session, and going back to a
-    protected page redirects to the login page instead of showing old data."""
+    protected page redirects to the login page instead of showing old data. Logging in as
+    someone else ends the first session and records it."""
     make_account("student", "amara")
     login(client, "student", "amara")
     case_id = submit_case(client)
@@ -121,4 +122,9 @@ def test_after_logout_protected_pages_send_you_to_login(client):
     for page in ("/dashboard", "/cases", f"/cases/{case_id}"):
         response = client.get(page)
         assert response.status_code == 302 and "/login" in response.headers["Location"]
+    login(client, "student", "amara")
+    make_account("adviser", "maria", specialism="Wellbeing")
+    login(client, "adviser", "maria")                           # logs in as someone else without logging out
+    assert audit_actions()[-2:] == ["logout", "login"]          # the student's session ended and was recorded
+    assert client.get(f"/cases/{case_id}").status_code == 403   # nothing of the student's session is left
 

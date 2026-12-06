@@ -249,9 +249,17 @@ def register():
     return render_template("register.html")
 
 
+def end_current_session():
+    """Logging in while already logged in ends the old session first, recorded like a logout (SR10)."""
+    if current_user.is_authenticated:
+        audit.log_event("logout")
+    logout_user()
+    session.clear()                              # new session: stops session fixation
+
+
 def start_session(role, row):
     """Password (and, if switched on, the MFA code) checked: start a fresh session."""
-    session.clear()                              # new session: stops session fixation
+    end_current_session()                              # new session: stops session fixation
     user = ROLE_CLASSES[role](row)
     login_user(user)                             # remember=False: no long-lived cookie
     session.permanent = True                     # expires after 20 minutes without a click
