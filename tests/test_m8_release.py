@@ -21,6 +21,11 @@ def test_adviser_with_mfa_needs_a_code(client):
     assert client.get("/adviser").status_code == 302
     post(client, "/login/mfa", code=pyotp.TOTP(secret).now())
     assert client.get("/adviser").status_code == 200
+    post(client, "/logout")
+    login(client, "adviser", "maria")
+    for _ in range(9):                                               # with the 2 codes above: past 10 a minute
+        post(client, "/login/mfa", code="000000")
+    assert post(client, "/login/mfa", code=pyotp.TOTP(secret).now()).status_code == 429   # guessing is slowed
 
 
 def test_service_manager_must_set_up_two_step_login(client):
