@@ -1,5 +1,6 @@
 # Continuous Integration: GitHub runs this on every push and every pull request.
-# A pull request cannot be merged into develop or main until all three checks pass.
+# I merge a pull request into develop or main only when all three checks pass 
+#(SR21: by process, because branch protection is not available on a free private repository).
 name: tests-and-security-checks
 
 on:
