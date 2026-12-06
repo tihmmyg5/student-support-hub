@@ -250,7 +250,7 @@ def register():
 
 
 def start_session(role, row):
-    """Password checked: start a fresh session."""
+    """Password (and, if switched on, the MFA code) checked: start a fresh session."""
     session.clear()                              # new session: stops session fixation
     user = ROLE_CLASSES[role](row)
     login_user(user)                             # remember=False: no long-lived cookie
@@ -295,8 +295,13 @@ def login():
             audit.log_event("temp_password_expired", f"adviser:{row['id']}")   # password: no enumeration
             flash("Your temporary password has expired. Ask the service manager for a new one.", "error")
             return render_template("login.html", role=role, username=username), 401
-        if hasher.check_needs_rehash(row["password_hash"]):          # stronger settings later: upgrade
+        if hasher.check_needs_rehash(row["password_hash"]):           # stronger settings later: upgrade
             db.execute(table, SET_PASSWORD[table], (hash_password(password), row["id"]))
+        if role in ("adviser", "admin") and row ["totp_enabled"]:     # 2-step login is on (SR20)
+            session.clear()
+            session["mfa_pending"] = {"role":role, "id": row["id"]}
+            return redirect(url_for("mfa.verify"))
+
         return start_session(role, row)
     return render_template("login.html")
 

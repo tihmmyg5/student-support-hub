@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Two-step login{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Enter your 6-digit code</h1>
+  <p class="muted">Open your authenticator app and type the code for Student Support Hub.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+    <button type="submit">Continue</button>
+  </form>
+</section>
+{% endblock %}

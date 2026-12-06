@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Turn on two-step login{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Turn on two-step login</h1>
+  {% if current_user.role == "admin" %}<p class="muted">Required for the service manager: this account can change every adviser account.</p>{% endif %}
+  <p>In your authenticator app (Microsoft Authenticator, Google Authenticator), choose
+     <b>Enter a setup key</b> and type this key:</p>
+  <p class="secret">{{ secret }}</p>
+  <details><summary class="muted">Setup link for apps that accept one</summary><p class="secret small">{{ uri }}</p></details>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Then type the 6-digit code it shows <input name="code" inputmode="numeric" maxlength="7" required></label>
+    <button type="submit">Turn on</button>
+  </form>
+</section>
+{% endblock %}

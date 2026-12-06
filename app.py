@@ -21,6 +21,7 @@ import cases
 import dashboards
 import db
 import errors
+import mfa
 import mongo
 import resources
 from extensions import login_manager
@@ -76,6 +77,7 @@ app.register_blueprint(errors.bp)      # friendly error pages for the whole app
 app.register_blueprint(auth.bp)        # /register, /login, /logout, flask create-admin
 app.register_blueprint(admin.bp)       # service manager: accounts, statistics, audit log
 app.register_blueprint(cases.bp)       # student requests: create, read, update, archive
+app.register_blueprint(mfa.bp)         # two-step login: required for the manager, optional for advisers (SR20)
 app.register_blueprint(adviser.bp)     # adviser queue and casework
 app.register_blueprint(resources.bp)   # public help resources (MongoDB); the manager edits them
 
