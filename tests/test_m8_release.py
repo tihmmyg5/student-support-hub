@@ -31,6 +31,7 @@ def test_service_manager_must_set_up_two_step_login(client):
     setup_page = client.get("/account/mfa")
     assert b'src="data:image/svg+xml' in setup_page.data          # QR code drawn on the server, no outside service
     assert b"unsafe-inline" not in setup_page.headers["Content-Security-Policy"].encode()
+    assert b'data-copy-target="setup-key"' in setup_page.data and b"otpauth://" not in setup_page.data   # key + copy, no raw link
     with client.session_transaction() as test_session:
         secret = test_session["mfa_new_secret"]
     post(client, "/account/mfa", code=pyotp.TOTP(secret).now())
