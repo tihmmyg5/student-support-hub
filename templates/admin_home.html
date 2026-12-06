@@ -1,23 +1,76 @@
 {% extends "base.html" %}
-{% block title %}Admin{% endblock %}
+{% block title %}Service overview{% endblock %}
 {% block content %}
 <section class="card">
-  <p class="eyebrow dark">Service manager</p>
-  <h1>Service overview</h1>
-  <p class="muted">You see numbers and accounts, never what a student wrote.</p>
+  <p class="eyebrow dark">Service manager dashboard</p>
+  <h1>Hello, {{ current_user.full_name }}</h1>
+  <p class="muted">Everything you look after, on one page. You see numbers, account states and audit
+     events, never what a student wrote.</p>
+
+  {% if not chain_ok %}
+    <div class="flash error">Audit log: tampering detected at row {{ bad_row }}. <a href="{{ url_for('admin.audit_log') }}">Open the audit log</a></div>
+  {% elif offsite == "mismatch" %}
+    <div class="flash error">Audit log: the off-site copy disagrees. <a href="{{ url_for('admin.audit_log') }}">Open the audit log</a></div>
+  {% endif %}
+  {% if people['first_login'] %}
+    <div class="flash error">{{ people['first_login'] }} adviser(s) have not replaced their temporary password yet (it expires after 24 hours).</div>
+  {% endif %}
+
+  <h2>Cases</h2>
   <div class="stats">
+    <div><b>{{ waiting }}</b><span>Waiting for an adviser</span></div>
     {% for row in counts %}
       <div><b>{{ row['total'] }}</b><span>{{ row['status'] }}</span></div>
-    {% else %}
-      <div><b>0</b><span>cases so far</span></div>
     {% endfor %}
     <div><b>{{ archived }}</b><span>Withdrawn (archived)</span></div>
   </div>
+
+  <h2>People</h2>
+  <div class="stats">
+    <div><b>{{ people['students'] }}</b><span>Active students</span></div>
+    <div><b>{{ people['students_off'] }}</b><span>Deactivated students</span></div>
+    <div><b>{{ people['advisers'] }}</b><span>Active advisers</span></div>
+    <div><b>{{ people['advisers_off'] }}</b><span>Deactivated advisers</span></div>
+  </div>
+
+  <h2>Security</h2>
+  <div class="stats">
+    <div><b>{{ 'OK' if chain_ok else 'ALERT' }}</b><span>Audit hash chain</span></div>
+    <div><b>{{ {'match': 'OK', 'mismatch': 'ALERT'}.get(offsite, 'Offline') }}</b><span>Off-site copy (MongoDB)</span></div>
+    <div><b>{{ failed }}</b><span>Failed logins, last 24 hours</span></div>
+  </div>
+
   <p class="actions">
     <a class="btn" href="{{ url_for('admin.users') }}">Manage accounts</a>
-    <a class="btn ghost" href="{{ url_for('admin.audit_log') }}">Audit log</a>
+    <a class="btn ghost" href="{{ url_for('admin.audit_log') }}">Full audit log</a>
     <a class="btn ghost" href="{{ url_for('admin.statistics') }}">Statistics</a>
     <a class="btn ghost" href="{{ url_for('resources.manage') }}">Help resources</a>
   </p>
+</section>
+
+<section class="card">
+  <h2>Cases by category <span class="muted small">counts under 3 show as &lt;3</span></h2>
+  {% if table is none %}
+    <p class="muted">No cases yet.</p>
+  {% else %}
+  <div class="table-wrap"><table>
+    <tr><th>Category</th>{% for status in table.columns %}<th>{{ status }}</th>{% endfor %}</tr>
+    {% for category, row in table.iterrows() %}
+    <tr><td>{{ category }}</td>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table></div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Recent activity <span class="muted small">last 8 audit events</span></h2>
+  <div class="table-wrap"><table>
+    <tr><th>Time (UTC)</th><th>Who</th><th>Action</th><th>Target</th></tr>
+    {% for event in events %}
+    <tr><td class="muted">{{ event['timestamp'][:19]|replace('T', ' ') }}</td>
+        <td>{{ event['actor_role'] or '-' }}{{ ':' ~ event['actor_id'] if event['actor_id'] }}</td>
+        <td>{{ event['action'] }}</td><td>{{ event['target'] }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">No events yet.</td></tr>{% endfor %}
+  </table></div>
 </section>
 {% endblock %}
