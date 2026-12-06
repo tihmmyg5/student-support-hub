@@ -146,7 +146,13 @@ label.check input { width:auto; }
 /* 2-step login: the setup key */
 .secret { font-family:ui-monospace, Menlo, monospace; font-size:1.1rem; letter-spacing:.08em;
           background:var(--bg); padding:10px 14px; border-radius:10px; overflow-wrap:anywhere; }
+/* Copy button on the far right of the temporary password (static/copy.js) */
+.copy-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.copy-row .btn { font-family:"Plus Jakarta Sans", system-ui, sans-serif; letter-spacing:normal; }
 
 /* Show/Hide password button (static/show-password.js) */
 .password-wrap { display:flex; gap:8px; align-items:center; }
 .password-wrap input { flex:1; min-width:0; }
+
+/* Help page: space between the Category box and the Show button */
+.filter button { margin-top:12px; }

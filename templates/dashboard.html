@@ -4,6 +4,65 @@
 <section class="card">
   <p class="eyebrow dark">{{ current_user.role|capitalize }} dashboard</p>
   <h1>Hello, {{ current_user.full_name }}</h1>
-  <p class="muted">You are logged in as <b>{{ current_user.username }}</b>.</p>
+
+  {% if current_user.role == 'student' %}
+  <p class="muted">Your support requests at a glance. Only you and the adviser who takes a request can see it.</p>
+  <div class="stats">
+    <div><b>{{ summary['counts']['open'] }}</b><span>Waiting for an adviser</span></div>
+    <div><b>{{ summary['counts']['in_progress'] }}</b><span>In progress</span></div>
+    <div><b>{{ summary['counts']['closed'] }}</b><span>Closed</span></div>
+    <div><b>{{ summary['counts']['withdrawn'] }}</b><span>Withdrawn</span></div>
+  </div>
+  <p class="actions">
+    <a class="btn" href="{{ url_for('cases.new') }}">New request</a>
+    <a class="btn ghost" href="{{ url_for('cases.list_cases') }}">My requests</a>
+    <a class="btn ghost" href="{{ url_for('resources.public_list') }}">Help and resources</a>
+  </p>
+
+  {% elif current_user.role == 'adviser' %}
+  <p class="muted">Your {{ current_user.specialism }} workload at a glance. You only see your specialism's queue
+     and the cases you have taken.</p>
+  <div class="stats">
+    <div><b>{{ summary['counts']['waiting'] }}</b><span>Waiting in your queue</span></div>
+    <div><b>{{ summary['counts']['in_progress'] }}</b><span>Your open cases</span></div>
+    <div><b>{{ summary['counts']['urgent'] }}</b><span>High or urgent</span></div>
+    <div><b>{{ summary['counts']['closed'] }}</b><span>You have closed</span></div>
+  </div>
+  <p class="actions">
+    <a class="btn" href="{{ url_for('adviser.queue') }}">Case queue</a>
+    <a class="btn ghost" href="{{ url_for('auth.change_password') }}">Change password</a>
+  </p>
+  {% endif %}
 </section>
+
+{% if current_user.role in ('student', 'adviser') %}
+<section class="card">
+  <h2>{{ 'Recently updated requests' if current_user.role == 'student' else 'Your open cases, most urgent first' }}</h2>
+  {% if summary['recent'] %}
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th>Title</th><th>Status</th><th>{{ 'Category' if current_user.role == 'student' else 'Priority' }}</th><th>Last change</th></tr>
+    {% for case in summary['recent'] %}
+    <tr><td>{{ case['id'] }}</td>
+        <td><a href="{{ url_for('cases.view', case_id=case['id']) if current_user.role == 'student' else url_for('adviser.case', case_id=case['id']) }}">{{ case['title'] }}</a></td>
+        <td><span class="pill status-{{ case['status']|lower|replace(' ', '-') }}">{{ case['status'] }}</span></td>
+        <td>{{ case['category'] if current_user.role == 'student' else case['priority'] }}</td>
+        <td class="muted">{{ case['changed'][:16]|replace('T', ' ') }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">{{ 'No requests yet.' if current_user.role == 'student' else 'No open cases.' }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if current_user.role == 'student' and summary['resources'] %}
+<section class="card">
+  <h2>Help you can use any time</h2>
+  <div class="table-wrap"><table>
+    {% for item in summary['resources'] %}
+    <tr><td><a href="{{ item['url'] }}" rel="noopener noreferrer" target="_blank">{{ item['title'] }}</a></td>
+        <td>{{ item['category'] }}</td><td class="muted">{{ item['summary'] }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <p><a href="{{ url_for('resources.public_list') }}">All help and resources</a></p>
+</section>
+{% endif %}
 {% endblock %}

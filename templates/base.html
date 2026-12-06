@@ -34,8 +34,7 @@
         <a href="{{ url_for('cases.new') }}">New request</a>
         <a href="{{ url_for('resources.public_list') }}">Help</a>{% endif %}
       {% if current_user.role == 'adviser' %}<a href="{{ url_for('adviser.queue') }}">Case queue</a>{% endif %}
-      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.home') }}">Overview</a>
-        <a href="{{ url_for('admin.users') }}">Accounts</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.users') }}">Accounts</a>
         <a href="{{ url_for('admin.audit_log') }}">Audit log</a>
         <a href="{{ url_for('resources.manage') }}">Resources</a>{% endif %}
       <a href="{{ url_for('auth.change_password') }}">Password</a>

@@ -277,7 +277,8 @@ def login():
             audit.log_event("login_blocked_locked", f"{role}:{row['id']}")
             flash("Too many failed attempts. Try again in 15 minutes.", "error")
             return render_template("login.html", role=role, username=username), 429
-        elif role == "adviser" and not row["active"]:
+        elif role in ("student" , "adviser") and not row["active"]:
+            password_matches(DUMMY_HASH, password)               # deactivated: same time, same message
             row = None
         elif not password_matches(row["password_hash"], password):
             if record_failed_login(table, row):

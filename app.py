@@ -7,15 +7,18 @@ import os
 import secrets
 from datetime import datetime, timedelta, timezone
 
+
+
 import click
-from flask import Flask, render_template
-from flask_login import login_required
+from flask import Flask, redirect, render_template, url_for
+from flask_login import current_user, login_required
 
 import admin
 import adviser
 import audit
 import auth
 import cases
+import dashboards
 import db
 import errors
 import mongo
@@ -85,8 +88,14 @@ def home():
 @app.route("/dashboard")
 @login_required
 def dashboard():
-    return render_template("dashboard.html")
-
+    """One page per role with the important numbers and links (only the user's own data)."""
+    if current_user.role == "admin":                 # the manager's dashboard is the service overview
+        return redirect(url_for("admin.home"))
+    if current_user.role == "student":
+        summary = dashboards.student_summary(current_user.id)
+    else:
+        summary = dashboards.adviser_summary(current_user)
+    return render_template("dashboard.html", summary=summary)
 
 @app.cli.command("purge-closed")
 @click.option("--days", default=365, show_default=True, help="Delete cases closed more than this many days ago.")

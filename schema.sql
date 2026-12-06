@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS students (
     password_hash TEXT NOT NULL,                 -- Argon2id hash only, never the password (SR3)
     failed_logins INTEGER NOT NULL DEFAULT 0,    -- counts wrong passwords for lockout (SR5)
     locked_until  TEXT,                          -- set after 5 failures; NULL = not locked
+    active        INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)), -- 0 = deactivated by the manager
     created_at    TEXT NOT NULL
 );
 
