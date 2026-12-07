@@ -15,6 +15,7 @@ import audit
 import auth
 import crypto
 import db
+from extensions import limiter
 from security import role_required
 
 bp = Blueprint("mfa", __name__)
@@ -47,6 +48,7 @@ def code_is_valid(secret, code):
 
 
 @bp.route("/login/mfa", methods=["GET", "POST"])
+@limiter.limit("10 per minute", methods=["POST"])   # slows guessing the 6-digit code (SR19, SR20)
 def verify():
     pending = session.get("mfa_pending")
     if not pending:
