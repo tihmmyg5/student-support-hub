@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAP by Checkmarx Scanning Report</title>
+<link
+	href="zap-report/normalize/normalize.css" rel="stylesheet">
+<link
+	href="zap-report/themes/original/main.css" rel="stylesheet">
+<link
+	href="zap-report/themes/original/colors.css" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<h1>ZAP by Checkmarx Scanning Report</h1>
+		<p>
+			<span>Generated with</span> <a href="https://zaproxy.org"><img
+				src="zap-report/zap32x32.png" alt="The ZAP logo" class="zap-logo">ZAP</a>
+			<span>on Mon 7 Dec 2026, at 10:11:07</span>
+		</p>
+		<p>ZAP Version: 2.17.1</p>
+		<p>
+			ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+		</p>
+	</header>
+
+	<main>
+
+		<section id="contents" class="contents">
+			<h2>Contents</h2>
+			<nav>
+				<ol>
+					<li><a
+						href="#about-this-report">About This Report</a>
+						<ol>
+							
+							<li><a
+								href="#report-parameters">Report Parameters</a></li>
+						</ol></li>
+					<data-th-block>
+					<li><a
+						href="#summaries">Summaries</a>
+						<ol>
+							<li><a
+								href="#risk-confidence-counts">Alert Counts by Risk and Confidence</a></li>
+							<li><a
+								href="#site-risk-counts">Alert Counts by Site and Risk</a></li>
+							<li><a
+								href="#alert-type-counts">Alert Counts by Alert Type</a></li>
+							<li><a
+								href="#insights">Insights</a></li>
+						</ol></li>
+					<li><a
+						href="#alerts">Alerts</a>
+						<ol>
+							
+							 
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-2-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Medium</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							
+							
+							
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-1-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Low</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							
+							
+							
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-0-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Medium</span> <span>(2)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-1"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Low</span> <span>(2)</span></a></li>
+							  
+						</ol></li>
+					<li><a
+						href="#appendix">Appendix</a>
+						<ol>
+							<li><a
+								href="#alert-types">Alert Types</a></li>
+						</ol></li>
+					</data-th-block>
+				</ol>
+			</nav>
+		</section>
+
+		<section
+			id="about-this-report" class="about-this-report">
+			<h2>About This Report</h2>
+
+			
+
+			<section
+				id="report-parameters">
+				<h3>Report Parameters</h3>
+				<div class="report-parameters--container">
+					<h4>Contexts</h4>
+					
+					
+					<p>No contexts were selected, so all contexts were included by default.</p>
+					  
+
+					<h4>Sites</h4>
+					
+					<p>The following sites were included:</p>
+					<ul class="sites-list">
+						<li><span class="site">https://127.0.0.1:5001</span></li>
+					</ul>
+					
+					<p>(If no sites were selected, all sites were included by default.)</p>
+					<p>An included site must also be within one of the included contexts for its data to be included in the report.</p>
+
+					<h4>Risk levels</h4>
+					<p>
+						<span>Included</span>:
+						 
+						<span class="included-risk-codes"><span class="risk-level">High</span>, <span class="risk-level">Medium</span>, <span class="risk-level">Low</span>, <span class="risk-level">Informational</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						 <span>None</span>
+						
+					</p>
+
+					<h4>Confidence levels</h4>
+					<p>
+						<span>Included</span>:
+						
+						
+						<span class="included-confidence-codes"><span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						
+						
+						<span class="included-confidence-codes"> <span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span>, <span class="confidence-level">False Positive</span></span>
+					</p>
+				</div>
+			</section>
+		</section>
+
+		
+		<section>
+			
+		</section>
+		
+		<section id="summaries" class="summaries">
+			<h2>Summaries</h2>
+
+			<section
+				id="risk-confidence-counts">
+				<h3>Alert Counts by Risk and Confidence</h3>
+				<table class="risk-confidence-counts-table">
+					<caption>
+						<p>This table shows the number of alerts for each level of risk and confidence included in the report.</p>
+						<p>(The percentages in brackets represent the count as a percentage of the total number of alerts included in the report, rounded to one decimal place.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%">
+						<col style="width: 14.0%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup"
+								colspan="5">Confidence</th>
+						</tr>
+						<tr>
+							<th scope="col">User Confirmed</th>
+							<th scope="col">High</th>
+							<th scope="col">Medium</th>
+							<th scope="col">Low</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="5">Risk</th>
+							<th scope="row">High</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Medium</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(14.3%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span class="additional-info-percentages">(14.3%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Low</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(14.3%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span class="additional-info-percentages">(14.3%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Informational</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(14.3%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(28.6%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(28.6%)</span></td>
+							<td><span>5</span><br> <span class="additional-info-percentages">(71.4%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row">Total</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(42.9%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(28.6%)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(28.6%)</span></td>
+							<td><span>7</span><br> <span
+								class="additional-info-percentages">(100%)</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="site-risk-counts">
+				<h3>Alert Counts by Site and Risk</h3>
+				<table class="site-risk-counts-table">
+					<caption>
+						<p>This table shows, for each site for which one or more alerts were raised, the number of alerts raised at each risk level.</p>
+						<p>Alerts with a confidence level of &quot;False Positive&quot; have been excluded from these counts.</p>
+						<p>(The numbers in brackets are the number of alerts raised for the site at or above that risk level.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup" colspan="4">Risk</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<span>High</span><br>  <span
+									class="additional-info-percentages">(= High)</span>  
+							</th>
+							<th scope="col">
+								<span>Medium</span><br>   <span
+									class="additional-info-percentages">(&gt;= Medium)</span> 
+							</th>
+							<th scope="col">
+								<span>Low</span><br>   <span
+									class="additional-info-percentages">(&gt;= Low)</span> 
+							</th>
+							<th scope="col">
+								<span>Informational</span><br>   <span
+									class="additional-info-percentages">(&gt;= Informational)</span> 
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="1">Site</th>
+							<th scope="row">https://127.0.0.1:5001</th>
+							
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(1)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(2)</span></td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(7)</span></td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="alert-type-counts">
+				<h3>Alert Counts by Alert Type</h3>
+				<table class="alert-type-counts-table">
+					<caption>
+						<p>This table shows the number of alerts of each alert type, together with the alert type&#39;s risk level.</p>
+						<p>(The percentages in brackets represent each count as a percentage, rounded to one decimal place, of the total number of alerts included in this report.)</p>
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Alert type</th>
+							<th scope="col">Risk</th>
+							<th scope="col">Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-0">Sub Resource Integrity Attribute Missing</a></th>
+							<td class="risk-level">Medium</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(71.4%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-1">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a></th>
+							<td class="risk-level">Low</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(71.4%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-2">Authentication Request Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(14.3%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-3">Information Disclosure - Suspicious Comments</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(14.3%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-4">Re-examine Cache-control Directives</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(71.4%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-5">Session Management Response Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(71.4%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-6">User Controllable HTML Element Attribute (Potential XSS)</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(14.3%)</span></td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td></td>
+							<td>7</td>
+						</tr>
+					</tfoot>
+				</table>
+			</section>
+			
+			<section
+				id="insights">
+				<h3 class="left-header">Insights</h3>
+				
+				<table class="insights-table">
+						<caption>
+						<p>This table shows information that is likely to be very relevant to you, but which is not related to vulnerabilities, or potentially even related to the application in question.</p>
+					</caption>
+					<thead>
+					<tr>
+						<th scope="col">Level</th>
+						<th scope="col">Reason</th>
+						<th scope="col">Site</th>
+						<th scope="col">Description</th>
+						<th scope="col">Statistic</th>
+					</tr>
+					</thead>
+					<tbody>
+					
+						<tr>
+						<td class="risk-2">
+							<div>Medium</div>
+						</td>
+						<td>
+							<div>Exceeded High</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 4xx</div>
+						</td>
+						<td align="center">
+							<div>86 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP errors logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>7   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP warnings logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>3   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 2xx</div>
+						</td>
+						<td align="center">
+							<div>13 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/css</div>
+						</td>
+						<td align="center">
+							<div>8 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/html</div>
+						</td>
+						<td align="center">
+							<div>75 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/javascript</div>
+						</td>
+						<td align="center">
+							<div>16 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method GET</div>
+						</td>
+						<td align="center">
+							<div>83 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method POST</div>
+						</td>
+						<td align="center">
+							<div>16 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>https://127.0.0.1:5001</div>
+						</td>
+						<td>
+							<div>Count of total endpoints</div>
+						</td>
+						<td align="center">
+							<div>12   </div>
+						</td>
+						</tr>
+					
+					</tbody>
+				</table>
+			</section>
+		</section>
+
+		<section id="alerts" class="alerts">
+			<h2>Alerts</h2>
+			<ol>
+				
+				 
+				 
+				
+				
+				<li id="alerts--risk-2-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Medium</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://127.0.0.1:5001</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-0">Sub Resource Integrity Attribute Missing</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://127.0.0.1:5001/sitemap.xml</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/345.html">CWE-345</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_DEV_STD = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (241 bytes)</summary>
+				
+				<pre><code>GET https://127.0.0.1:5001/sitemap.xml HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (642 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 404 NOT FOUND
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1283
+Cache-Control: no-store
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Vary: Cookie
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1283 bytes)</summary>
+				
+				<pre><code>
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;                 
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;         
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;  
+  
+  &lt;title&gt;Not found · Student Support Hub&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+  &lt;script src=&quot;/static/show-password.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;/static/confirm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+
+
+&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;     
+    &lt;span class=&quot;logo&quot;&gt;SH&lt;/span&gt;
+    &lt;span class=&quot;brand-name&quot;&gt;Student Support &lt;b&gt;Hub&lt;/b&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    
+    
+      &lt;a href=&quot;/resources&quot;&gt;Help&lt;/a&gt;
+      &lt;a class=&quot;btn ghost&quot; href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;/register&quot;&gt;Register&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+ 
+    
+
+    
+  
+  
+&lt;section class=&quot;card narrow&quot;&gt;
+  &lt;p class=&quot;eyebrow dark&quot;&gt;Error 404&lt;/p&gt;
+  &lt;h1&gt;Not found&lt;/h1&gt;
+  &lt;p&gt;That page does not exist.&lt;/p&gt;
+  &lt;p&gt;&lt;a class=&quot;btn&quot; href=&quot;/&quot;&gt;Back to the home page&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer&gt;Student Support Hub · Leeds Trinity University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Provide a valid integrity attribute to the tag.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				
+				
+				  
+				 
+				
+				
+				<li id="alerts--risk-1-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Low</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://127.0.0.1:5001</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-1">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://127.0.0.1:5001/robots.txt</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server/">WSTG-v42-INFO-02</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/497.html">CWE-497</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The web/application server is leaking version information via the &quot;Server&quot; HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (240 bytes)</summary>
+				
+				<pre><code>GET https://127.0.0.1:5001/robots.txt HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (642 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 404 NOT FOUND
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1283
+Cache-Control: no-store
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Vary: Cookie
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1283 bytes)</summary>
+				
+				<pre><code>
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;                 
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;         
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;  
+  
+  &lt;title&gt;Not found · Student Support Hub&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+  &lt;script src=&quot;/static/show-password.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;/static/confirm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+
+
+&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;     
+    &lt;span class=&quot;logo&quot;&gt;SH&lt;/span&gt;
+    &lt;span class=&quot;brand-name&quot;&gt;Student Support &lt;b&gt;Hub&lt;/b&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    
+    
+      &lt;a href=&quot;/resources&quot;&gt;Help&lt;/a&gt;
+      &lt;a class=&quot;btn ghost&quot; href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;/register&quot;&gt;Register&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+ 
+    
+
+    
+  
+  
+&lt;section class=&quot;card narrow&quot;&gt;
+  &lt;p class=&quot;eyebrow dark&quot;&gt;Error 404&lt;/p&gt;
+  &lt;h1&gt;Not found&lt;/h1&gt;
+  &lt;p&gt;That page does not exist.&lt;/p&gt;
+  &lt;p&gt;&lt;a class=&quot;btn&quot; href=&quot;/&quot;&gt;Back to the home page&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer&gt;Student Support Hub · Leeds Trinity University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>Werkzeug/3.1.9 Python/3.12.14</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the &quot;Server&quot; header or provide generic details.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				
+				
+				  
+				 
+				
+				
+				<li id="alerts--risk-0-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://127.0.0.1:5001</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-2">Authentication Request Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST https://127.0.0.1:5001/login</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given request has been identified as an authentication request. The &#39;Other Info&#39; field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to &quot;Auto-Detect&quot; then this rule will change the authentication to match the request identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>userParam=username</p>
+
+<p>userValue=ZAP</p>
+
+<p>passwordParam=password</p>
+
+<p>referer=https://127.0.0.1:5001/login</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (474 bytes)</summary>
+				
+				<pre><code>POST https://127.0.0.1:5001/login HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: https://127.0.0.1:5001/login
+content-length: 141
+Cookie: session=eyJjc3JmX3Rva2VuIjoiNjljMWRmZTU2YzM5NDdiMjI1NTdiODY3ZGM2NDdiY2NlMjFmZjk2MSJ9.axaEMw.xqt-xKaypN9mCaMkoYr4vpFauwA
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (141 bytes)</summary>
+				
+				<pre><code>csrf_token=IjU2YjI5ODU2MzdhYTNmZTRkYzgxOWM1ZGVkMmYyNDRkOWIxOTVlYmIi.axaEMw.v4XvPjrhN4NVi2-SVYYf-hwMAQI&amp;role=adviser&amp;username=ZAP&amp;password=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (904 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1345
+Cache-Control: no-store
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Set-Cookie: remember_token=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/
+Vary: Cookie
+Set-Cookie: session=eyJjc3JmX3Rva2VuIjoiNjljMWRmZTU2YzM5NDdiMjI1NTdiODY3ZGM2NDdiY2NlMjFmZjk2MSJ9.axaEMw.xqt-xKaypN9mCaMkoYr4vpFauwA; Secure; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1345 bytes)</summary>
+				
+				<pre><code>
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;                 
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;         
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;  
+  
+  &lt;title&gt;Bad request · Student Support Hub&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+  &lt;script src=&quot;/static/show-password.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;/static/confirm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+
+
+&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;     
+    &lt;span class=&quot;logo&quot;&gt;SH&lt;/span&gt;
+    &lt;span class=&quot;brand-name&quot;&gt;Student Support &lt;b&gt;Hub&lt;/b&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    
+    
+      &lt;a href=&quot;/resources&quot;&gt;Help&lt;/a&gt;
+      &lt;a class=&quot;btn ghost&quot; href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;/register&quot;&gt;Register&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+ 
+    
+
+    
+  
+  
+&lt;section class=&quot;card narrow&quot;&gt;
+  &lt;p class=&quot;eyebrow dark&quot;&gt;Error 400&lt;/p&gt;
+  &lt;h1&gt;Bad request&lt;/h1&gt;
+  &lt;p&gt;The form had invalid data or its security token had expired. Go back and try again.&lt;/p&gt;
+  &lt;p&gt;&lt;a class=&quot;btn&quot; href=&quot;/&quot;&gt;Back to the home page&lt;/a&gt;&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer&gt;Student Support Hub · Leeds Trinity University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>username</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>password</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Medium</span> <span>(2)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://127.0.0.1:5001</span> <span>(2)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-3">Information Disclosure - Suspicious Comments</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://127.0.0.1:5001/static/show-password.js</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/615.html">CWE-615</a></span> 
+				</li>
+				<li>
+					<span><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/05-Review_Webpage_Content_for_Information_Leakage/">WSTG-v42-INFO-05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure.html">OWASP_2017_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP_2025_A01</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The response appears to contain suspicious comments which may help an attacker.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>The following pattern was used: \bFROM\b and was detected in likely comment: &quot;/*</p>
+
+<p>show-password.js - a &quot;Show&quot; button next to every password box.</p>
+
+<p>NIST SP 800-63B: services should let people view the password &quot;, see evidence field for the suspicious comment/snippet.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (427 bytes)</summary>
+				
+				<pre><code>GET https://127.0.0.1:5001/static/show-password.js HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: https://127.0.0.1:5001/sitemap.xml
+Cookie: session=eyJjc3JmX3Rva2VuIjoiNTZiMjk4NTYzN2FhM2ZlNGRjODE5YzVkZWQyZjI0NGQ5YjE5NWViYiJ9.axaEMw.oWGzPKSY-eBXiShVXKdsBvj3Ht8
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (1106 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Disposition: inline; filename=show-password.js
+Content-Type: text/javascript; charset=utf-8
+Content-Length: 1567
+Last-Modified: Thu, 03 Dec 2026 02:49:08 GMT
+Cache-Control: no-store
+ETag: &quot;1796266148.7270417-1567-1591485326&quot;
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Accept-Ranges: bytes
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Set-Cookie: remember_token=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/
+Vary: Cookie
+Set-Cookie: session=eyJjc3JmX3Rva2VuIjoiNTZiMjk4NTYzN2FhM2ZlNGRjODE5YzVkZWQyZjI0NGQ5YjE5NWViYiJ9.axaEMw.oWGzPKSY-eBXiShVXKdsBvj3Ht8; Secure; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1567 bytes)</summary>
+				
+				<pre><code>/*
+show-password.js - a &quot;Show&quot; button next to every password box.
+NIST SP 800-63B: services should let people view the password they are typing, which cuts
+typing mistakes in long passphrases. This is a separate file, never inline JavaScript, so the
+Content Security Policy (scripts only from this app) still blocks any injected script.
+Without JavaScript the forms work exactly as before (progressive enhancement).
+*/
+document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  document.querySelectorAll(&#39;input[type=&quot;password&quot;]&#39;).forEach(function (box) {
+    var wrap = document.createElement(&quot;span&quot;);          // keeps the box and its button on one row
+    wrap.className = &quot;password-wrap&quot;;
+    box.parentNode.insertBefore(wrap, box);
+    wrap.appendChild(box);
+
+    var button = document.createElement(&quot;button&quot;);
+    button.type = &quot;button&quot;;                              // not &quot;submit&quot;: it must never send the form
+    button.className = &quot;btn ghost small&quot;;
+    button.textContent = &quot;Show&quot;;
+    wrap.appendChild(button);
+
+    button.addEventListener(&quot;click&quot;, function () {
+      var hidden = box.type === &quot;password&quot;;
+      box.type = hidden ? &quot;text&quot; : &quot;password&quot;;
+      button.textContent = hidden ? &quot;Hide&quot; : &quot;Show&quot;;    // the visible text is also the screen-reader name
+      box.focus();
+    });
+
+    if (box.form) {                                      // hide it again before sending, so the browser
+      box.form.addEventListener(&quot;submit&quot;, function () {  // never offers to remember it as plain text
+        box.type = &quot;password&quot;;
+      });
+    }
+  });
+});
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>olicy (scripts only from this app) still blo</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-5">Session Management Response Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://127.0.0.1:5001/register</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given response has been identified as containing a session management token. The &#39;Other Info&#39; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>cookie:session</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (283 bytes)</summary>
+				
+				<pre><code>GET https://127.0.0.1:5001/register HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: https://127.0.0.1:5001/sitemap.xml
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (808 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2114
+Cache-Control: no-store
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=eyJjc3JmX3Rva2VuIjoiNjljMWRmZTU2YzM5NDdiMjI1NTdiODY3ZGM2NDdiY2NlMjFmZjk2MSJ9.axaEMw.xqt-xKaypN9mCaMkoYr4vpFauwA; Secure; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2114 bytes)</summary>
+				
+				<pre><code>
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;                 
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;         
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;  
+  
+  &lt;title&gt;Register · Student Support Hub&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+  &lt;script src=&quot;/static/show-password.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;/static/confirm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+
+
+&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;     
+    &lt;span class=&quot;logo&quot;&gt;SH&lt;/span&gt;
+    &lt;span class=&quot;brand-name&quot;&gt;Student Support &lt;b&gt;Hub&lt;/b&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    
+    
+      &lt;a href=&quot;/resources&quot;&gt;Help&lt;/a&gt;
+      &lt;a class=&quot;btn ghost&quot; href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;/register&quot;&gt;Register&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+ 
+    
+
+    
+  
+  
+&lt;section class=&quot;card narrow&quot;&gt;
+  &lt;h1&gt;Create a student account&lt;/h1&gt;
+  &lt;p class=&quot;muted&quot;&gt;Advisers and the service manager get their accounts from the Student Support Service.&lt;/p&gt;
+  &lt;form method=&quot;post&quot; class=&quot;stack&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;IjY5YzFkZmU1NmMzOTQ3YjIyNTU3Yjg2N2RjNjQ3YmNjZTIxZmY5NjEi.axaEMw.rGOFfUN1u3gOYiTr2inKDOqdoaI&quot;&gt;
+    &lt;label&gt;Username &lt;span class=&quot;hint&quot;&gt;3-20 letters, numbers or _&lt;/span&gt;
+      &lt;input name=&quot;username&quot; required maxlength=&quot;20&quot; autocomplete=&quot;username&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;Full name
+      &lt;input name=&quot;full_name&quot; required maxlength=&quot;60&quot; autocomplete=&quot;name&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;University email
+      &lt;input name=&quot;email&quot; type=&quot;email&quot; required maxlength=&quot;254&quot; autocomplete=&quot;email&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;Password &lt;span class=&quot;hint&quot;&gt;12+ characters; a few unrelated words work well&lt;/span&gt;
+      &lt;input name=&quot;password&quot; type=&quot;password&quot; required minlength=&quot;12&quot; maxlength=&quot;128&quot; autocomplete=&quot;new-password&quot;&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Create account&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer&gt;Student Support Hub · Leeds Trinity University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>session</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>session</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Low</span> <span>(2)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">https://127.0.0.1:5001</span> <span>(2)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-4">Re-examine Cache-control Directives</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET https://127.0.0.1:5001/register</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A07_2025-Authentication_Failures/">OWASP_2025_A07</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/525.html">CWE-525</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A07_2021-Identification_and_Authentication_Failures/">OWASP_2021_A07</a></span> 
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/04-Authentication_Testing/06-Testing_for_Browser_Cache_Weaknesses/">WSTG-v42-ATHN-06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A2_2017-Broken_Authentication.html">OWASP_2017_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (283 bytes)</summary>
+				
+				<pre><code>GET https://127.0.0.1:5001/register HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: https://127.0.0.1:5001/sitemap.xml
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (808 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2114
+Cache-Control: no-store
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Vary: Cookie
+Set-Cookie: session=eyJjc3JmX3Rva2VuIjoiNjljMWRmZTU2YzM5NDdiMjI1NTdiODY3ZGM2NDdiY2NlMjFmZjk2MSJ9.axaEMw.xqt-xKaypN9mCaMkoYr4vpFauwA; Secure; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2114 bytes)</summary>
+				
+				<pre><code>
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;                 
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;         
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;  
+  
+  &lt;title&gt;Register · Student Support Hub&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+  &lt;script src=&quot;/static/show-password.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;/static/confirm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+
+
+&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;     
+    &lt;span class=&quot;logo&quot;&gt;SH&lt;/span&gt;
+    &lt;span class=&quot;brand-name&quot;&gt;Student Support &lt;b&gt;Hub&lt;/b&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    
+    
+      &lt;a href=&quot;/resources&quot;&gt;Help&lt;/a&gt;
+      &lt;a class=&quot;btn ghost&quot; href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;/register&quot;&gt;Register&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+ 
+    
+
+    
+  
+  
+&lt;section class=&quot;card narrow&quot;&gt;
+  &lt;h1&gt;Create a student account&lt;/h1&gt;
+  &lt;p class=&quot;muted&quot;&gt;Advisers and the service manager get their accounts from the Student Support Service.&lt;/p&gt;
+  &lt;form method=&quot;post&quot; class=&quot;stack&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;IjY5YzFkZmU1NmMzOTQ3YjIyNTU3Yjg2N2RjNjQ3YmNjZTIxZmY5NjEi.axaEMw.rGOFfUN1u3gOYiTr2inKDOqdoaI&quot;&gt;
+    &lt;label&gt;Username &lt;span class=&quot;hint&quot;&gt;3-20 letters, numbers or _&lt;/span&gt;
+      &lt;input name=&quot;username&quot; required maxlength=&quot;20&quot; autocomplete=&quot;username&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;Full name
+      &lt;input name=&quot;full_name&quot; required maxlength=&quot;60&quot; autocomplete=&quot;name&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;University email
+      &lt;input name=&quot;email&quot; type=&quot;email&quot; required maxlength=&quot;254&quot; autocomplete=&quot;email&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;Password &lt;span class=&quot;hint&quot;&gt;12+ characters; a few unrelated words work well&lt;/span&gt;
+      &lt;input name=&quot;password&quot; type=&quot;password&quot; required minlength=&quot;12&quot; maxlength=&quot;128&quot; autocomplete=&quot;new-password&quot;&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Create account&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer&gt;Student Support Hub · Leeds Trinity University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>cache-control</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>no-store</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>For secure content, ensure the cache-control HTTP header is set with &quot;no-cache, no-store, must-revalidate&quot;. If an asset should be cached consider setting the directives &quot;public, max-age, immutable&quot;.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-6">User Controllable HTML Element Attribute (Potential XSS)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST https://127.0.0.1:5001/register</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP_2025_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.github.io/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://top10.owasp.org/2021/A03_2021-Injection/">OWASP_2021_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p>
+
+<p>https://127.0.0.1:5001/register</p>
+
+<p>appears to include user input in:</p>
+
+<p>a(n) [input] tag [value] attribute</p>
+
+<p>The user input found was:</p>
+
+<p>csrf_token=IjY5YzFkZmU1NmMzOTQ3YjIyNTU3Yjg2N2RjNjQ3YmNjZTIxZmY5NjEi.axaEMw.rGOFfUN1u3gOYiTr2inKDOqdoaI</p>
+
+<p>The user-controlled value was:</p>
+
+<p>ijy5yzfkzmu1nmmzotq3yjiyntu3yjg2n2rjnjq3ymnjztixzmy5njei.axaemw.rgoffun1u3goyitr2inkdoqdoai</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (480 bytes)</summary>
+				
+				<pre><code>POST https://127.0.0.1:5001/register HTTP/1.1
+host: 127.0.0.1:5001
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: https://127.0.0.1:5001/register
+content-length: 170
+Cookie: session=eyJjc3JmX3Rva2VuIjoiNjljMWRmZTU2YzM5NDdiMjI1NTdiODY3ZGM2NDdiY2NlMjFmZjk2MSJ9.axaEMw.xqt-xKaypN9mCaMkoYr4vpFauwA
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (170 bytes)</summary>
+				
+				<pre><code>csrf_token=IjY5YzFkZmU1NmMzOTQ3YjIyNTU3Yjg2N2RjNjQ3YmNjZTIxZmY5NjEi.axaEMw.rGOFfUN1u3gOYiTr2inKDOqdoaI&amp;username=ZAP&amp;full_name=ZAP&amp;email=zaproxy%40example.com&amp;password=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (895 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.14
+Date: Mon, 07 Dec 2026 10:02:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 2396
+Cache-Control: no-store
+Permissions-Policy: browsing-topics=()
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data:; form-action &#39;self&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; object-src &#39;none&#39;
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Referrer-Policy: same-origin
+Set-Cookie: remember_token=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/
+Vary: Cookie
+Set-Cookie: session=eyJjc3JmX3Rva2VuIjoiNjljMWRmZTU2YzM5NDdiMjI1NTdiODY3ZGM2NDdiY2NlMjFmZjk2MSJ9.axaEMw.xqt-xKaypN9mCaMkoYr4vpFauwA; Secure; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (2396 bytes)</summary>
+				
+				<pre><code>
+
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;                 
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;         
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;  
+  
+  &lt;title&gt;Register · Student Support Hub&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+  
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+  &lt;script src=&quot;/static/show-password.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;/static/confirm.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+
+
+&lt;header class=&quot;topbar&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;     
+    &lt;span class=&quot;logo&quot;&gt;SH&lt;/span&gt;
+    &lt;span class=&quot;brand-name&quot;&gt;Student Support &lt;b&gt;Hub&lt;/b&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;nav&gt;
+    
+    
+      &lt;a href=&quot;/resources&quot;&gt;Help&lt;/a&gt;
+      &lt;a class=&quot;btn ghost&quot; href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;/register&quot;&gt;Register&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+ 
+    
+
+    
+      &lt;div class=&quot;flash error&quot;&gt;Password must be at least 12 characters (a few words work well).&lt;/div&gt;
+    
+      &lt;div class=&quot;flash error&quot;&gt;Password must not repeat the same few characters.&lt;/div&gt;
+    
+      &lt;div class=&quot;flash error&quot;&gt;Password must not contain your username.&lt;/div&gt;
+    
+  
+  
+&lt;section class=&quot;card narrow&quot;&gt;
+  &lt;h1&gt;Create a student account&lt;/h1&gt;
+  &lt;p class=&quot;muted&quot;&gt;Advisers and the service manager get their accounts from the Student Support Service.&lt;/p&gt;
+  &lt;form method=&quot;post&quot; class=&quot;stack&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;IjY5YzFkZmU1NmMzOTQ3YjIyNTU3Yjg2N2RjNjQ3YmNjZTIxZmY5NjEi.axaEMw.rGOFfUN1u3gOYiTr2inKDOqdoaI&quot;&gt;
+    &lt;label&gt;Username &lt;span class=&quot;hint&quot;&gt;3-20 letters, numbers or _&lt;/span&gt;
+      &lt;input name=&quot;username&quot; required maxlength=&quot;20&quot; autocomplete=&quot;username&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;Full name
+      &lt;input name=&quot;full_name&quot; required maxlength=&quot;60&quot; autocomplete=&quot;name&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;University email
+      &lt;input name=&quot;email&quot; type=&quot;email&quot; required maxlength=&quot;254&quot; autocomplete=&quot;email&quot;&gt;&lt;/label&gt;
+    &lt;label&gt;Password &lt;span class=&quot;hint&quot;&gt;12+ characters; a few unrelated words work well&lt;/span&gt;
+      &lt;input name=&quot;password&quot; type=&quot;password&quot; required minlength=&quot;12&quot; maxlength=&quot;128&quot; autocomplete=&quot;new-password&quot;&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Create account&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer&gt;Student Support Hub · Leeds Trinity University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>csrf_token</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+			</ol>
+		</section>
+
+		<section id="appendix" class="appendix">
+			<h2>Appendix</h2>
+
+			<section id="alert-types" class="alert-types">
+				<h3>Alert Types</h3>
+				<p class="alert-types-intro">This section contains additional information on the types of alerts in the report.</p>
+				<ol>
+					<li
+						id="alert-type-0">
+						<h4>Sub Resource Integrity Attribute Missing</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/90003/">Sub Resource Integrity Attribute Missing</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/345.html">345</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity">https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-1">
+						<h4>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10036/">HTTP Server Response Header</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://httpd.apache.org/docs/current/mod/core.html#servertokens">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a></li>
+										<li><a
+											href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</a></li>
+										<li><a
+											href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-2">
+						<h4>Authentication Request Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10111/">Authentication Request Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-3">
+						<h4>Information Disclosure - Suspicious Comments</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10027/">Information Disclosure - Suspicious Comments</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/615.html">615</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							
+						</table>
+					</li>
+					<li
+						id="alert-type-4">
+						<h4>Re-examine Cache-control Directives</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10015/">Re-examine Cache-control Directives</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/525.html">525</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching">https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching</a></li>
+										<li><a
+											href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control</a></li>
+										<li><a
+											href="https://grayduck.mn/2021/09/13/cache-control-recommendations/">https://grayduck.mn/2021/09/13/cache-control-recommendations/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-5">
+						<h4>Session Management Response Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10112/">Session Management Response Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-6">
+						<h4>User Controllable HTML Element Attribute (Potential XSS)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10031/">User Controllable HTML Element Attribute (Potential XSS)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/20.html">20</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+				</ol>
+			</section>
+		</section>
+		 
+	</main>
+</body>
+</html>
+
+
+
